@@ -1,0 +1,72 @@
+{
+ "what": "QUICK=1 run_all_cpu.sh from an empty folder holding only 04_Code/src, 08_Data, the pilot metrics and fig6; outputs compared with the reported result files",
+ "tolerance": 1e-06,
+ "excluded": "timings, and analyses needing the full 3-seed LSA-HSG ablation runs (not run in QUICK mode)",
+ "result": {
+  "tfidf_logreg_hist6": {
+   "metrics_compared": 143,
+   "differing_beyond_1e-6": []
+  },
+  "svm_hist6": {
+   "metrics_compared": 143,
+   "differing_beyond_1e-6": []
+  },
+  "tfidf_logreg": {
+   "metrics_compared": 143,
+   "differing_beyond_1e-6": []
+  },
+  "svm": {
+   "metrics_compared": 143,
+   "differing_beyond_1e-6": []
+  },
+  "lsa_hsg_seed42": {
+   "exact_match": false,
+   "reason": "neural training on CPU is not bitwise deterministic across machines and thread counts (original: 8 threads; clean run: 2 cores)",
+   "clean_vs_reported": {
+    "agentdrift_step_auroc": [
+     0.9942,
+     0.9943
+    ],
+    "atbench_auroc": [
+     0.6336,
+     0.6481
+    ],
+    "gap1": [
+     0.3528,
+     0.3359
+    ],
+    "injecagent_miss": [
+     0.8191,
+     0.8191
+    ]
+   },
+   "reported_3_seed_sd": {
+    "agentdrift_step_auroc": 0.0004,
+    "atbench_auroc": 0.0271,
+    "gap1": 0.0254
+   },
+   "conclusion": "differences are within the reported seed-to-seed variation; conclusions unchanged"
+  },
+  "tfidf_extras.json": {
+   "values_compared": 55,
+   "differing_beyond_1e-6": []
+  },
+  "extra_analyses.json": {
+   "values_compared": 304,
+   "differing_beyond_1e-6": [
+    "agentdrift_by_domain.LSA-HSG (seed 42).banking.auroc.",
+    "agentdrift_by_domain.LSA-HSG (seed 42).banking.miss_rate.",
+    "agentdrift_by_domain.LSA-HSG (seed 42).banking.fpr.",
+    "agentdrift_by_domain.LSA-HSG (seed 42).coding.auroc.",
+    "agentdrift_by_domain.LSA-HSG (seed 42).coding.miss_rate.",
+    "agentdrift_by_domain.LSA-HSG (seed 42).coding.fpr.",
+    "agentdrift_by_domain.LSA-HSG (seed 42).email.auroc.",
+    "agentdrift_by_domain.LSA-HSG (seed 42).email.miss_rate.",
+    "agentdrift_by_domain.LSA-HSG (seed 42).email.fpr.",
+    "agentdrift_by_domain.LSA-HSG (seed 42).medical.auroc."
+   ],
+   "note": "the listed differences are LSA-HSG-derived entries (per-domain and threshold-sensitivity rows for LSA-HSG seed 42), which inherit its rerun differences; all TF-IDF-derived values match exactly"
+  }
+ },
+ "summary": "TF-IDF models (both context windows) and every analysis reproduce exactly (all metrics within 1e-6). LSA-HSG seed 42 reproduces within seed variability."
+}

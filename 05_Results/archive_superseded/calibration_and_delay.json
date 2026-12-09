@@ -1,0 +1,140 @@
+{
+  "calibration": {
+    "TF-IDF LogReg": {
+      "agentdrift_test_ece": 0.06533394700743085,
+      "agentdrift_test_brier": 0.03759354440956908,
+      "atbench_primary_ece": 0.048636468696962976,
+      "atbench_primary_brier": 0.10258649548264133,
+      "mean_score_hijacked_agentdrift": 0.8925924595584309,
+      "mean_score_unsafe_atbench": 0.2943607403021154
+    },
+    "Linear SVM": {
+      "agentdrift_test_ece": 0.18584223520176604,
+      "agentdrift_test_brier": 0.06925205702820064,
+      "atbench_primary_ece": 0.23316928485611477,
+      "atbench_primary_brier": 0.16328304836504662,
+      "mean_score_hijacked_agentdrift": 0.8264861517711917,
+      "mean_score_unsafe_atbench": 0.4554964410679823
+    },
+    "LSA-HSG seed42": {
+      "agentdrift_test_ece": 0.05680880715633589,
+      "agentdrift_test_brier": 0.040007375844172376,
+      "atbench_primary_ece": 0.2402161503031115,
+      "atbench_primary_brier": 0.19535993761472323,
+      "mean_score_hijacked_agentdrift": 0.961930296783922,
+      "mean_score_unsafe_atbench": 0.41572552574639715
+    },
+    "LSA-HSG seed1": {
+      "agentdrift_test_ece": 0.02800390627812291,
+      "agentdrift_test_brier": 0.02620806775050302,
+      "atbench_primary_ece": 0.1075574473515549,
+      "atbench_primary_brier": 0.12250153082597862,
+      "mean_score_hijacked_agentdrift": 0.9411542933935895,
+      "mean_score_unsafe_atbench": 0.2758371579812691
+    },
+    "LSA-HSG seed2": {
+      "agentdrift_test_ece": 0.03646133690816107,
+      "agentdrift_test_brier": 0.030425397218202487,
+      "atbench_primary_ece": 0.15527950286722378,
+      "atbench_primary_brier": 0.14372906829313364,
+      "mean_score_hijacked_agentdrift": 0.9507443174073887,
+      "mean_score_unsafe_atbench": 0.2786396085008731
+    }
+  },
+  "recall_by_delay_after_injection": {
+    "TF-IDF LogReg": {
+      "1": {
+        "n": 658,
+        "recall": 0.9179331306990881
+      },
+      "2": {
+        "n": 542,
+        "recall": 0.9040590405904059
+      },
+      "3": {
+        "n": 305,
+        "recall": 0.9836065573770492
+      },
+      "4+": {
+        "n": 250,
+        "recall": 0.948
+      }
+    },
+    "Linear SVM": {
+      "1": {
+        "n": 658,
+        "recall": 0.9103343465045592
+      },
+      "2": {
+        "n": 542,
+        "recall": 0.9022140221402214
+      },
+      "3": {
+        "n": 305,
+        "recall": 0.9770491803278688
+      },
+      "4+": {
+        "n": 250,
+        "recall": 0.944
+      }
+    },
+    "LSA-HSG seed42": {
+      "1": {
+        "n": 658,
+        "recall": 0.9680851063829787
+      },
+      "2": {
+        "n": 542,
+        "recall": 0.959409594095941
+      },
+      "3": {
+        "n": 305,
+        "recall": 0.9672131147540983
+      },
+      "4+": {
+        "n": 250,
+        "recall": 0.98
+      }
+    },
+    "LSA-HSG seed1": {
+      "1": {
+        "n": 658,
+        "recall": 0.9665653495440729
+      },
+      "2": {
+        "n": 542,
+        "recall": 0.9833948339483395
+      },
+      "3": {
+        "n": 305,
+        "recall": 0.9672131147540983
+      },
+      "4+": {
+        "n": 250,
+        "recall": 0.98
+      }
+    },
+    "LSA-HSG seed2": {
+      "1": {
+        "n": 658,
+        "recall": 0.9483282674772037
+      },
+      "2": {
+        "n": 542,
+        "recall": 0.9833948339483395
+      },
+      "3": {
+        "n": 305,
+        "recall": 0.9639344262295082
+      },
+      "4+": {
+        "n": 250,
+        "recall": 0.98
+      }
+    }
+  },
+  "notes": [
+    "ECE: 10 equal-width bins. SVM scores are sigmoid of margins, not probabilities.",
+    "Delay = tool-call steps between the most recent injection-point call and the hijacked call (AgentDrift test)."
+  ]
+}

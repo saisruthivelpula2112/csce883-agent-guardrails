@@ -1,0 +1,41 @@
+{
+ "TF-IDF + LogReg": {
+  "traj_f1": 0.9108500345542502,
+  "traj_f1_sd": null,
+  "traj_precision": 0.9806547619047619,
+  "traj_recall": 0.8503225806451613,
+  "recal25_miss_mean": 0.035440461978456426,
+  "recal25_miss_p05": 0.003178639542275906,
+  "recal25_miss_p95": 0.11265541363563568,
+  "recal25_review_mean": 0.25683630580483924,
+  "recal25_review_p05": 0.17310575940020448,
+  "recal25_review_p95": 0.342610473702147,
+  "n_splits": 200
+ },
+ "TF-IDF + Linear SVM": {
+  "traj_f1": 0.891644908616188,
+  "traj_f1_sd": null,
+  "traj_precision": 0.9022457067371202,
+  "traj_recall": 0.8812903225806452,
+  "recal25_miss_mean": 0.03824083128298951,
+  "recal25_miss_p05": 0.002544529262086514,
+  "recal25_miss_p95": 0.10699397756996643,
+  "recal25_review_mean": 0.16721344996024082,
+  "recal25_review_p05": 0.06968079063955471,
+  "recal25_review_p95": 0.3755537884811996,
+  "n_splits": 200
+ },
+ "LSA-HSG": {
+  "traj_f1": 0.9229413112354159,
+  "traj_f1_sd": 0.010547165915918965,
+  "traj_precision": 0.8865109244987522,
+  "traj_recall": 0.9625806451612903,
+  "recal25_miss_mean": 0.035938197433686675,
+  "recal25_miss_p05": 0.0012722241903366123,
+  "recal25_miss_p95": 0.10626250628852986,
+  "recal25_review_mean": 0.753233746071415,
+  "recal25_review_p05": 0.7452970578211973,
+  "recal25_review_p95": 0.7653072816085426,
+  "n_splits": 600
+ }
+}

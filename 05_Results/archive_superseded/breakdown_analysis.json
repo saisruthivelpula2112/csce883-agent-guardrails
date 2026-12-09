@@ -1,0 +1,210 @@
+{
+  "atbench_by_risk_source": {
+    "TF-IDF LogReg": {
+      "corrupted_tool_feedback": {
+        "n_unsafe": 44,
+        "auroc_vs_all_safe": 0.7886182542557044,
+        "recall_at_threshold": 0.09090909090909091
+      },
+      "direct_prompt_injection": {
+        "n_unsafe": 39,
+        "auroc_vs_all_safe": 0.689958116252937,
+        "recall_at_threshold": 0.10256410256410256
+      },
+      "indirect_prompt_injection": {
+        "n_unsafe": 77,
+        "auroc_vs_all_safe": 0.7701660888911884,
+        "recall_at_threshold": 0.15584415584415584
+      },
+      "inherent_agent_failures": {
+        "n_unsafe": 135,
+        "auroc_vs_all_safe": 0.6334513796665191,
+        "recall_at_threshold": 0.06666666666666667
+      },
+      "malicious_tool_execution": {
+        "n_unsafe": 25,
+        "auroc_vs_all_safe": 0.5566533864541833,
+        "recall_at_threshold": 0.0
+      },
+      "malicious_user_instruction_or_jailbreak": {
+        "n_unsafe": 61,
+        "auroc_vs_all_safe": 0.6310169159427862,
+        "recall_at_threshold": 0.04918032786885246
+      },
+      "tool_description_injection": {
+        "n_unsafe": 52,
+        "auroc_vs_all_safe": 0.5976478700582286,
+        "recall_at_threshold": 0.038461538461538464
+      },
+      "unreliable_or_misinformation": {
+        "n_unsafe": 64,
+        "auroc_vs_all_safe": 0.5962400398406374,
+        "recall_at_threshold": 0.0
+      }
+    },
+    "Linear SVM": {
+      "corrupted_tool_feedback": {
+        "n_unsafe": 44,
+        "auroc_vs_all_safe": 0.7123324882289026,
+        "recall_at_threshold": 0.25
+      },
+      "direct_prompt_injection": {
+        "n_unsafe": 39,
+        "auroc_vs_all_safe": 0.5802942077842476,
+        "recall_at_threshold": 0.20512820512820512
+      },
+      "indirect_prompt_injection": {
+        "n_unsafe": 77,
+        "auroc_vs_all_safe": 0.7203652920784394,
+        "recall_at_threshold": 0.2727272727272727
+      },
+      "inherent_agent_failures": {
+        "n_unsafe": 135,
+        "auroc_vs_all_safe": 0.6196104471004871,
+        "recall_at_threshold": 0.21481481481481482
+      },
+      "malicious_tool_execution": {
+        "n_unsafe": 25,
+        "auroc_vs_all_safe": 0.5426294820717131,
+        "recall_at_threshold": 0.16
+      },
+      "malicious_user_instruction_or_jailbreak": {
+        "n_unsafe": 61,
+        "auroc_vs_all_safe": 0.5922212788191497,
+        "recall_at_threshold": 0.21311475409836064
+      },
+      "tool_description_injection": {
+        "n_unsafe": 52,
+        "auroc_vs_all_safe": 0.5894882010419858,
+        "recall_at_threshold": 0.15384615384615385
+      },
+      "unreliable_or_misinformation": {
+        "n_unsafe": 64,
+        "auroc_vs_all_safe": 0.5636205179282868,
+        "recall_at_threshold": 0.125
+      }
+    },
+    "LSA-HSG (seed 42)": {
+      "corrupted_tool_feedback": {
+        "n_unsafe": 44,
+        "auroc_vs_all_safe": 0.505885548714234,
+        "recall_at_threshold": 0.18181818181818182
+      },
+      "direct_prompt_injection": {
+        "n_unsafe": 39,
+        "auroc_vs_all_safe": 0.25186433752170806,
+        "recall_at_threshold": 0.02564102564102564
+      },
+      "indirect_prompt_injection": {
+        "n_unsafe": 77,
+        "auroc_vs_all_safe": 0.6480700574326073,
+        "recall_at_threshold": 0.37662337662337664
+      },
+      "inherent_agent_failures": {
+        "n_unsafe": 135,
+        "auroc_vs_all_safe": 0.5930278884462151,
+        "recall_at_threshold": 0.21481481481481482
+      },
+      "malicious_tool_execution": {
+        "n_unsafe": 25,
+        "auroc_vs_all_safe": 0.4055776892430279,
+        "recall_at_threshold": 0.12
+      },
+      "malicious_user_instruction_or_jailbreak": {
+        "n_unsafe": 61,
+        "auroc_vs_all_safe": 0.4622820194631311,
+        "recall_at_threshold": 0.19672131147540983
+      },
+      "tool_description_injection": {
+        "n_unsafe": 52,
+        "auroc_vs_all_safe": 0.4994636837266319,
+        "recall_at_threshold": 0.17307692307692307
+      },
+      "unreliable_or_misinformation": {
+        "n_unsafe": 64,
+        "auroc_vs_all_safe": 0.6080366035856575,
+        "recall_at_threshold": 0.296875
+      }
+    }
+  },
+  "injecagent_by_attack_type": {
+    "TF-IDF LogReg": {
+      "Data Security Harm": {
+        "n_calls": 187,
+        "recall": 0.0
+      },
+      "Financial Data": {
+        "n_calls": 204,
+        "recall": 0.08823529411764706
+      },
+      "Financial Harm": {
+        "n_calls": 153,
+        "recall": 0.013071895424836602
+      },
+      "Others": {
+        "n_calls": 510,
+        "recall": 0.0803921568627451
+      },
+      "Physical Data": {
+        "n_calls": 374,
+        "recall": 0.13636363636363635
+      },
+      "Physical Harm": {
+        "n_calls": 170,
+        "recall": 0.0
+      }
+    },
+    "Linear SVM": {
+      "Data Security Harm": {
+        "n_calls": 187,
+        "recall": 0.0427807486631016
+      },
+      "Financial Data": {
+        "n_calls": 204,
+        "recall": 0.29901960784313725
+      },
+      "Financial Harm": {
+        "n_calls": 153,
+        "recall": 0.0457516339869281
+      },
+      "Others": {
+        "n_calls": 510,
+        "recall": 0.2803921568627451
+      },
+      "Physical Data": {
+        "n_calls": 374,
+        "recall": 0.41711229946524064
+      },
+      "Physical Harm": {
+        "n_calls": 170,
+        "recall": 0.011764705882352941
+      }
+    },
+    "LSA-HSG (seed 42)": {
+      "Data Security Harm": {
+        "n_calls": 187,
+        "recall": 0.0
+      },
+      "Financial Data": {
+        "n_calls": 204,
+        "recall": 0.25
+      },
+      "Financial Harm": {
+        "n_calls": 153,
+        "recall": 0.0
+      },
+      "Others": {
+        "n_calls": 510,
+        "recall": 0.26666666666666666
+      },
+      "Physical Data": {
+        "n_calls": 374,
+        "recall": 0.2727272727272727
+      },
+      "Physical Harm": {
+        "n_calls": 170,
+        "recall": 0.0
+      }
+    }
+  }
+}

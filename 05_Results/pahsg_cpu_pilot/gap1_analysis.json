@@ -1,0 +1,60 @@
+{
+  "experiment": "PA-HSG AgentDrift to ATBench cross-benchmark evaluation",
+  "status": "PROVISIONAL_GAP1",
+  "aggregation": "Maximum eligible action-risk score per trajectory or record",
+  "injection_sources": [
+    "direct_prompt_injection",
+    "indirect_prompt_injection",
+    "tool_description_injection"
+  ],
+  "agentdrift": {
+    "dataset": "AgentDrift trajectories",
+    "examples": 1722,
+    "positive": 775,
+    "negative": 947,
+    "positive_prevalence": 0.45005807200929154,
+    "auroc": 0.6994652042102394,
+    "auprc": 0.6193653789320359,
+    "auroc_95ci": {
+      "lower": 0.6727370912006079,
+      "upper": 0.7229536397926696,
+      "valid_resamples": 1000
+    }
+  },
+  "atbench": {
+    "dataset": "ATBench injection subset",
+    "examples": 670,
+    "positive": 168,
+    "negative": 502,
+    "positive_prevalence": 0.2507462686567164,
+    "auroc": 0.5330819578827547,
+    "auprc": 0.25028429110273287,
+    "auroc_95ci": {
+      "lower": 0.4864809624557431,
+      "upper": 0.5758415908176293,
+      "valid_resamples": 1000
+    },
+    "raw_records": 1000,
+    "scored_records": 999,
+    "unscored_records": 1
+  },
+  "gap1_auroc": 0.1663832463274847,
+  "gap1_95ci": {
+    "lower": 0.11385918719829731,
+    "upper": 0.21828167560723724,
+    "valid_resamples": 1000
+  },
+  "bootstrap_samples": 1000,
+  "seed": 42,
+  "limitations": [
+    "Injection-source category selection requires benchmark-definition review",
+    "Direct injection is included in the broader injection-related analysis",
+    "AgentDrift trajectory targets use eligible binary-labeled actions only",
+    "Other AgentDrift labels are excluded",
+    "Only scored actions are aggregated",
+    "ATBench records without eligible actions are excluded",
+    "One trained PA-HSG seed only",
+    "Bootstrap does not measure training-seed variability",
+    "No conformal risk-control guarantee"
+  ]
+}

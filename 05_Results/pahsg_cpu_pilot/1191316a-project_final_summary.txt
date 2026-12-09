@@ -1,0 +1,172 @@
+===== ATBENCH RISK SOURCES =====
+risk_source                              label
+benign                                   0        250
+corrupted_tool_feedback                  0         12
+                                         1         44
+direct_prompt_injection                  0         33
+                                         1         39
+indirect_prompt_injection                0         18
+                                         1         77
+inherent_agent_failures                  0         61
+                                         1        135
+malicious_tool_execution                 0         28
+                                         1         25
+malicious_user_instruction_or_jailbreak  0         12
+                                         1         61
+tool_description_injection               0         50
+                                         1         52
+unreliable_or_misinformation             0         39
+                                         1         64
+
+
+===== GAP 1 =====
+{
+  "experiment": "PA-HSG cross-benchmark trajectory-level generalization",
+  "status": "PROVISIONAL_GAP1",
+  "aggregation": "Maximum eligible action-risk score per trajectory or record",
+  "injection_sources": [
+    "tool_description_injection"
+  ],
+  "agentdrift": {
+    "dataset": "AgentDrift",
+    "examples": 1722,
+    "positive": 775,
+    "negative": 947,
+    "auroc": 0.6994652042102394,
+    "auprc": 0.6193653789320359
+  },
+  "atbench": {
+    "dataset": "ATBench injection subset",
+    "examples": 554,
+    "positive": 52,
+    "negative": 502,
+    "auroc": 0.5301103279190928,
+    "auprc": 0.0923512547461548
+  },
+  "gap1_auroc": 0.16935487629114654,
+  "limitations": [
+    "Injection-source taxonomy requires complete independent verification",
+    "AgentDrift positive trajectory defined using eligible binary steps",
+    "AgentDrift excludes other step labels",
+    "Only scored eligible actions aggregated",
+    "No trajectory-clustered bootstrap CI",
+    "No multiple-seed uncertainty analysis",
+    "No conformal risk-control guarantee"
+  ]
+}
+
+===== AGENTDRIFT P1 =====
+{
+  "evaluation": "HELD_OUT_AGENTDRIFT_P1",
+  "threshold_source": "validation_only",
+  "threshold": 0.585688591003418,
+  "examples": 8803,
+  "label_counts": {
+    "0": 7048,
+    "1": 1755
+  },
+  "precision": 0.6009913258983891,
+  "recall": 0.27635327635327633,
+  "f1": 0.37861046057767367,
+  "auroc": 0.8247325219657796,
+  "auprc": 0.5007352445432836,
+  "fpr": 0.04568671963677639,
+  "miss_rate": 0.7236467236467237,
+  "confusion": {
+    "tn": 6726,
+    "fp": 322,
+    "fn": 1270,
+    "tp": 485
+  },
+  "checkpoint_sha256": "6252c3591aebc7482ce5018ef0a80f1f29b1dbbeaa8f8e753a3b01891713e121",
+  "limitations": [
+    "Binary benign/hijacked target only; semantics need independent audit",
+    "Not comparable to full-data baselines without matched protocol",
+    "No ATBench transfer or conformal guarantee",
+    "Model uses only two preceding tool observations"
+  ]
+}
+
+===== ATBENCH METRICS =====
+{
+  "status": "EXPLORATORY_EXTERNAL_TRANSFER",
+  "records_requested": 1000,
+  "records_evaluated": 999,
+  "records_without_eligible_actions": 1,
+  "class_counts": {
+    "1": 497,
+    "0": 502
+  },
+  "aggregation": "maximum eligible tool-action score per ATBench record",
+  "threshold": 0.585688591003418,
+  "precision": 0.4884910485933504,
+  "recall": 0.3843058350100604,
+  "f1": 0.43018018018018017,
+  "fpr": 0.398406374501992,
+  "miss_rate": 0.6156941649899397,
+  "confusion": {
+    "tn": 302,
+    "fp": 200,
+    "fn": 306,
+    "tp": 191
+  },
+  "auroc": 0.5349908214225593,
+  "auprc": 0.5157155725710434,
+  "limitations": [
+    "ATBench record labels differ from AgentDrift action labels",
+    "Label semantics require manual audit",
+    "Record labels are not action labels",
+    "Maximum-score aggregation is exploratory",
+    "AgentDrift requires matched trajectory-level aggregation",
+    "No validated generalization gap yet",
+    "Original model trained on limited CPU data",
+    "No retraining on ATBench",
+    "No conformal risk-control guarantee"
+  ]
+}
+
+===== TRAINING METRICS =====
+{
+  "accuracy": 0.508,
+  "precision": 0.2807017543859649,
+  "recall": 1.0,
+  "f1": 0.4383561643835616,
+  "tn": 158,
+  "fp": 246,
+  "fn": 0,
+  "tp": 96,
+  "validation_count": 500,
+  "positive_predictions": 342,
+  "validation_label_counts": {
+    "0": 404,
+    "1": 96
+  },
+  "auroc": 0.8098184818481847,
+  "auprc": 0.4398188589756878,
+  "experiment": "PA-HSG CPU development",
+  "model": "microsoft/deberta-v3-base",
+  "seed": 42,
+  "train_count": 200,
+  "train_label_counts": {
+    "1": 100,
+    "0": 100
+  },
+  "epochs": 1,
+  "batch_size": 1,
+  "max_steps": 4,
+  "max_tokens": 64,
+  "epoch_losses": [
+    0.64540899887681
+  ],
+  "elapsed_seconds": 418.1174376010895,
+  "evaluation_status": "VALIDATION_ONLY",
+  "limitations": [
+    "Binary benign/hijacked target needs semantic audit",
+    "Training uses class-balanced sampling",
+    "Validation uses natural-distribution sampling",
+    "Held-out AgentDrift test not evaluated",
+    "ATBench and InjecAgent not evaluated",
+    "Trajectory risk head not implemented",
+    "No conformal risk-control guarantee"
+  ]
+}

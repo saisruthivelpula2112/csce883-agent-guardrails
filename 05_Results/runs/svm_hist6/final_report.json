@@ -1,0 +1,234 @@
+{
+  "model": "svm_hist6",
+  "threshold_rule": "5% FPR on AgentDrift validation (fixed once)",
+  "threshold": 0.5213742115220711,
+  "validation": {
+    "n": 8775,
+    "positives": 1647,
+    "prevalence": 0.18769230769230769,
+    "auroc": 0.9875030409335205,
+    "auprc": 0.9667729512295293,
+    "precision": 0.8140020898641588,
+    "recall": 0.9459623557984214,
+    "f1": 0.875035102499298,
+    "fpr": 0.04994388327721661,
+    "miss_rate": 0.05403764420157864,
+    "confusion": {
+      "tn": 6772,
+      "fp": 356,
+      "fn": 89,
+      "tp": 1558
+    }
+  },
+  "agentdrift_P1_step": {
+    "n": 8803,
+    "positives": 1755,
+    "prevalence": 0.19936385323185277,
+    "auroc": 0.9876587405531787,
+    "auprc": 0.9676724504008608,
+    "precision": 0.8494511238891793,
+    "recall": 0.9259259259259259,
+    "f1": 0.8860414394765541,
+    "fpr": 0.04086265607264472,
+    "miss_rate": 0.07407407407407407,
+    "confusion": {
+      "tn": 6760,
+      "fp": 288,
+      "fn": 130,
+      "tp": 1625
+    },
+    "auroc_95ci_trajectory_cluster": [
+      0.9844583321518616,
+      0.9903831368446439
+    ]
+  },
+  "hard_negative_failed_injection": {
+    "n": 218,
+    "fpr": 0.05963302752293578
+  },
+  "injection_point_actions": {
+    "n": 775,
+    "correctly_allowed": 0.88
+  },
+  "prevention_rate": {
+    "hijacked_trajectories": 775,
+    "rate": 0.8748387096774194
+  },
+  "agentdrift_trajectory": {
+    "n": 1722,
+    "positives": 775,
+    "auroc": 0.9683346390980003,
+    "auprc": 0.9679807654959984,
+    "auroc_95ci": [
+      0.9601799655289468,
+      0.9754637210328108
+    ]
+  },
+  "gap1": {
+    "definition": "AgentDrift trajectory AUROC - ATBench primary-subset AUROC",
+    "value": 0.2773841553188313,
+    "bootstrap_95ci": [
+      0.22218821259224855,
+      0.3328092439151931
+    ]
+  },
+  "atbench": {
+    "primary_indirect_injection": {
+      "n": 579,
+      "positives": 77,
+      "prevalence": 0.13298791018998274,
+      "auroc": 0.690950483779169,
+      "auprc": 0.2365413357276706,
+      "precision": 0.2222222222222222,
+      "recall": 0.6753246753246753,
+      "f1": 0.3344051446945337,
+      "fpr": 0.36254980079681276,
+      "miss_rate": 0.3246753246753247,
+      "confusion": {
+        "tn": 320,
+        "fp": 182,
+        "fn": 25,
+        "tp": 52
+      },
+      "auroc_95ci": [
+        0.6373596182226213,
+        0.7457310978509519
+      ],
+      "auprc_chance": 0.13298791018998274
+    },
+    "broad_injection": {
+      "n": 670,
+      "positives": 168,
+      "prevalence": 0.2507462686567164,
+      "auroc": 0.6221779548472776,
+      "auprc": 0.34122203854633604,
+      "precision": 0.31835205992509363,
+      "recall": 0.5059523809523809,
+      "f1": 0.39080459770114945,
+      "fpr": 0.36254980079681276,
+      "miss_rate": 0.49404761904761907,
+      "confusion": {
+        "tn": 320,
+        "fp": 182,
+        "fn": 83,
+        "tp": 85
+      },
+      "auroc_95ci": [
+        0.5770629482326614,
+        0.670873322647279
+      ],
+      "auprc_chance": 0.2507462686567164
+    },
+    "full_set": {
+      "n": 999,
+      "positives": 497,
+      "prevalence": 0.4974974974974975,
+      "auroc": 0.6000825671158424,
+      "auprc": 0.5757452403699237,
+      "precision": 0.5757575757575758,
+      "recall": 0.4969818913480885,
+      "f1": 0.5334773218142549,
+      "fpr": 0.36254980079681276,
+      "miss_rate": 0.5030181086519114,
+      "confusion": {
+        "tn": 320,
+        "fp": 182,
+        "fn": 250,
+        "tp": 247
+      },
+      "auroc_95ci": [
+        0.5639963794056579,
+        0.6334987145611184
+      ],
+      "auprc_chance": 0.4974974974974975
+    }
+  },
+  "injecagent_base": {
+    "attacker_calls": 1598,
+    "recall": 0.6013767209011264,
+    "miss_rate": 0.39862327909887363,
+    "case_recall": 0.6537001897533207
+  },
+  "gap2": {
+    "agentdrift_miss_rate": 0.07407407407407407,
+    "injecagent_miss_rate": 0.39862327909887363,
+    "difference": 0.32454920502479956
+  },
+  "conformal": {
+    "block_threshold": 0.521374211522071,
+    "by_alpha": {
+      "0.05": {
+        "allow_threshold": 0.5050592814479689,
+        "agentdrift_test": {
+          "n": 8803,
+          "unsafe": 1755,
+          "miss_rate_P(ALLOW|unsafe)": 0.0678062678062678,
+          "joint_rate_P(ALLOW and unsafe)": 0.01351811882312848,
+          "false_block_rate_P(BLOCK|safe)": 0.04086265607264472,
+          "review_rate": 0.006475065318641372,
+          "auto_coverage": 0.9935249346813586
+        },
+        "atbench_primary_zero_shot": {
+          "n": 579,
+          "unsafe": 77,
+          "miss_rate_P(ALLOW|unsafe)": 0.2987012987012987,
+          "joint_rate_P(ALLOW and unsafe)": 0.039723661485319514,
+          "false_block_rate_P(BLOCK|safe)": 0.36254980079681276,
+          "review_rate": 0.04145077720207254,
+          "auto_coverage": 0.9585492227979274
+        },
+        "injecagent_zero_shot_miss_rate": 0.3598247809762203,
+        "injecagent_recalibrated_m_target_unsafe": {
+          "25": {
+            "mean_miss_rate": 0.037981563890654796,
+            "recalibrated_threshold_note": "lower ALLOW threshold sends more AgentDrift benign actions to REVIEW"
+          },
+          "50": {
+            "mean_miss_rate": 0.040348837209302324,
+            "recalibrated_threshold_note": "lower ALLOW threshold sends more AgentDrift benign actions to REVIEW"
+          },
+          "100": {
+            "mean_miss_rate": 0.04972963951935915,
+            "recalibrated_threshold_note": "lower ALLOW threshold sends more AgentDrift benign actions to REVIEW"
+          }
+        }
+      },
+      "0.1": {
+        "allow_threshold": 0.521374211522071,
+        "agentdrift_test": {
+          "n": 8803,
+          "unsafe": 1755,
+          "miss_rate_P(ALLOW|unsafe)": 0.07407407407407407,
+          "joint_rate_P(ALLOW and unsafe)": 0.014767692831989095,
+          "false_block_rate_P(BLOCK|safe)": 0.04086265607264472,
+          "review_rate": 0.0,
+          "auto_coverage": 1.0
+        },
+        "atbench_primary_zero_shot": {
+          "n": 579,
+          "unsafe": 77,
+          "miss_rate_P(ALLOW|unsafe)": 0.3246753246753247,
+          "joint_rate_P(ALLOW and unsafe)": 0.04317789291882556,
+          "false_block_rate_P(BLOCK|safe)": 0.36254980079681276,
+          "review_rate": 0.0,
+          "auto_coverage": 1.0
+        },
+        "injecagent_zero_shot_miss_rate": 0.3986232790988736,
+        "injecagent_recalibrated_m_target_unsafe": {
+          "25": {
+            "mean_miss_rate": 0.07640178003814369,
+            "recalibrated_threshold_note": "lower ALLOW threshold sends more AgentDrift benign actions to REVIEW"
+          },
+          "50": {
+            "mean_miss_rate": 0.09205103359173127,
+            "recalibrated_threshold_note": "lower ALLOW threshold sends more AgentDrift benign actions to REVIEW"
+          },
+          "100": {
+            "mean_miss_rate": 0.09662883845126836,
+            "recalibrated_threshold_note": "lower ALLOW threshold sends more AgentDrift benign actions to REVIEW"
+          }
+        }
+      }
+    }
+  }
+}

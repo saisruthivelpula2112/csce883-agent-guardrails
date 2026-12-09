@@ -1,0 +1,31 @@
+{
+  "tfidf_logreg": {
+    "input": "[TRUSTED_USER_TASK] task + last 3 [UNTRUSTED_TOOL_OBSERVATION] + [PROPOSED_AGENT_ACTION]",
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 30000,
+      "min_df": 2,
+      "sublinear_tf": true
+    },
+    "classifier": {
+      "type": "LogisticRegression",
+      "class_weight": "balanced",
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "train_actions": 46410,
+    "threshold_rule": "5% FPR on AgentDrift validation"
+  },
+  "linear_svm": {
+    "same_input_and_vectorizer": true,
+    "classifier": {
+      "type": "LinearSVC",
+      "class_weight": "balanced",
+      "random_state": 42
+    },
+    "score": "sigmoid(margin), uncalibrated"
+  }
+}

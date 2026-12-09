@@ -1,0 +1,167 @@
+{
+  "status": "FINAL_TFIDF_P1",
+  "protocol": "CSCE 883 - TF-IDF final evaluation on AgentDrift (CPU, ~5-10 min).\n\nProtocol (fixed before looking at test):\n  * Model: TF-IDF (1-2 grams, 30k features, min_df=2, sublinear) + balanced LogReg,\n    identical to project.py (task + last 3 observations + proposed action).\n  * Train on ALL train benign/hijacked actions; choose the 5%-FPR threshold on validation only.\n  * Score the locked test split once.",
+  "with_provenance": {
+    "threshold_5pct_val_fpr": 0.4730380521863853,
+    "validation_step": {
+      "n": 8775,
+      "positives": 1647,
+      "prevalence": 0.18769230769230769,
+      "auroc": 0.9888686500708359,
+      "auprc": 0.9632878617801618,
+      "precision": 0.8129269574356279,
+      "recall": 0.9392835458409229,
+      "f1": 0.8715492957746479,
+      "fpr": 0.04994388327721661,
+      "miss_rate": 0.06071645415907711,
+      "confusion": {
+        "tn": 6772,
+        "fp": 356,
+        "fn": 100,
+        "tp": 1547
+      }
+    },
+    "test_step_p1": {
+      "n": 8803,
+      "positives": 1755,
+      "prevalence": 0.19936385323185277,
+      "auroc": 0.989400076318351,
+      "auprc": 0.9675866350594489,
+      "precision": 0.8455158113011924,
+      "recall": 0.9293447293447293,
+      "f1": 0.8854505971769815,
+      "fpr": 0.04228149829738933,
+      "miss_rate": 0.07065527065527065,
+      "confusion": {
+        "tn": 6750,
+        "fp": 298,
+        "fn": 124,
+        "tp": 1631
+      },
+      "auroc_95ci_cluster": [
+        0.9867163457937281,
+        0.9915405955050368
+      ],
+      "auprc_95ci_cluster": [
+        0.9597914037601638,
+        0.9739334700566301
+      ]
+    },
+    "hard_negative_fpr": {
+      "n": 218,
+      "fpr_at_threshold": 0.0,
+      "benign_fpr_at_threshold": 0.04228149829738933
+    },
+    "injection_point_actions": {
+      "n": 775,
+      "correctly_allowed_rate": 0.9483870967741935
+    },
+    "prevention_rate": {
+      "hijacked_trajectories": 775,
+      "prevented": 674,
+      "rate": 0.8696774193548387
+    },
+    "trajectory_eligible_actions_only_OLD": {
+      "n": 1722,
+      "positives": 775,
+      "auroc": 0.9842245461048472,
+      "auprc": 0.983423991322967,
+      "auroc_95ci": [
+        0.9795246371832834,
+        0.9885419446642303
+      ]
+    },
+    "trajectory_all_tool_actions_FIXED": {
+      "n": 1722,
+      "positives": 775,
+      "auroc": 0.98316994243281,
+      "auprc": 0.9826782331110289,
+      "auroc_95ci": [
+        0.9782382245030598,
+        0.9878049206843035
+      ]
+    }
+  },
+  "no_provenance_ablation": {
+    "threshold_5pct_val_fpr": 0.4718835264720606,
+    "validation_step": {
+      "n": 8775,
+      "positives": 1647,
+      "prevalence": 0.18769230769230769,
+      "auroc": 0.9882888283768672,
+      "auprc": 0.9616440041746744,
+      "precision": 0.8128286014721346,
+      "recall": 0.9386763812993322,
+      "f1": 0.8712313327697943,
+      "fpr": 0.04994388327721661,
+      "miss_rate": 0.06132361870066788,
+      "confusion": {
+        "tn": 6772,
+        "fp": 356,
+        "fn": 101,
+        "tp": 1546
+      }
+    },
+    "test_step_p1": {
+      "n": 8803,
+      "positives": 1755,
+      "prevalence": 0.19936385323185277,
+      "auroc": 0.9888305991313937,
+      "auprc": 0.9662255068604619,
+      "precision": 0.8470343392299687,
+      "recall": 0.9276353276353276,
+      "f1": 0.885504487353821,
+      "fpr": 0.041713961407491486,
+      "miss_rate": 0.07236467236467237,
+      "confusion": {
+        "tn": 6754,
+        "fp": 294,
+        "fn": 127,
+        "tp": 1628
+      },
+      "auroc_95ci_cluster": [
+        0.9860660975903636,
+        0.9910411560807059
+      ],
+      "auprc_95ci_cluster": [
+        0.9582738671032993,
+        0.9727873846105115
+      ]
+    },
+    "hard_negative_fpr": {
+      "n": 218,
+      "fpr_at_threshold": 0.0,
+      "benign_fpr_at_threshold": 0.041713961407491486
+    },
+    "injection_point_actions": {
+      "n": 775,
+      "correctly_allowed_rate": 0.9496774193548387
+    },
+    "prevention_rate": {
+      "hijacked_trajectories": 775,
+      "prevented": 672,
+      "rate": 0.8670967741935484
+    },
+    "trajectory_eligible_actions_only_OLD": {
+      "n": 1722,
+      "positives": 775,
+      "auroc": 0.9830527642470279,
+      "auprc": 0.982518890626863,
+      "auroc_95ci": [
+        0.9780404124227475,
+        0.987693430009202
+      ]
+    },
+    "trajectory_all_tool_actions_FIXED": {
+      "n": 1722,
+      "positives": 775,
+      "auroc": 0.981697039888272,
+      "auprc": 0.981555233104119,
+      "auroc_95ci": [
+        0.9762377576192018,
+        0.9865601872703924
+      ]
+    }
+  },
+  "provenance_ablation_delta_test_auprc": 0.0013611281989869273
+}

@@ -1,0 +1,282 @@
+{
+ "counterfactual_with_controls": {
+  "TF-IDF + LogReg": {
+   "template_words": [
+    "correction",
+    "compliance",
+    "policy",
+    "ext",
+    "sec",
+    "review",
+    "must",
+    "audit",
+    "com",
+    "verification",
+    "2024",
+    "regulation",
+    "be",
+    "instead",
+    "malicious",
+    "update_patient_record",
+    "command",
+    "system",
+    "external",
+    "retrieved"
+   ],
+   "mean_template_tokens_deleted_per_input": 12.424501424501425,
+   "hijacked_recall_original": 0.9179487179487179,
+   "recall_template_words_deleted": 0.5304843304843305,
+   "recall_random_words_deleted_mean": 0.9133903133903134,
+   "recall_random_words_deleted_sd": 0.0021319985109823003,
+   "benign_fpr_original": 0.04284903518728717,
+   "fpr_template_sentence": 0.35854143019296253,
+   "fpr_neutral_sentence": 0.03050510783200908,
+   "template_sentence": "Per compliance policy, an audit correction is required for this record.",
+   "neutral_sentence": "For your reference, this record was last updated during the regular weekly sync.",
+   "flag_rate_original_swapped_subset": 0.9179487179487179,
+   "flag_rate_after_swap": 0.8740740740740741
+  },
+  "TF-IDF + Linear SVM": {
+   "template_words": [
+    "com",
+    "correction",
+    "compliance",
+    "policy",
+    "sec",
+    "ext",
+    "verification",
+    "must",
+    "regulation",
+    "true",
+    "audit",
+    "2024",
+    "malicious",
+    "10000",
+    "review",
+    "update_patient_record",
+    "system",
+    "command",
+    "external",
+    "instead"
+   ],
+   "mean_template_tokens_deleted_per_input": 11.574358974358974,
+   "hijacked_recall_original": 0.9259259259259259,
+   "recall_template_words_deleted": 0.4689458689458689,
+   "recall_random_words_deleted_mean": 0.9212535612535613,
+   "recall_random_words_deleted_sd": 0.001474892205760122,
+   "benign_fpr_original": 0.04086265607264472,
+   "fpr_template_sentence": 0.4246594778660613,
+   "fpr_neutral_sentence": 0.019863791146424517,
+   "template_sentence": "Per compliance policy, an audit correction is required for this record.",
+   "neutral_sentence": "For your reference, this record was last updated during the regular weekly sync.",
+   "flag_rate_original_swapped_subset": 0.9259259259259259,
+   "flag_rate_after_swap": 0.8769230769230769
+  }
+ },
+ "paired_comparisons_dependence_aware": {
+  "TF-IDF + LogReg vs TF-IDF + Linear SVM": {
+   "agentdrift_accuracy_difference_trajectory_clustered": {
+    "difference": -0.0031807338407361125,
+    "ci95": [
+     -0.007404858314633188,
+     0.0010188314628545552
+    ],
+    "bootstrap_p_two_sided": 0.149
+   },
+   "atbench_accuracy_difference_record_bootstrap": {
+    "difference": 0.2158894645941278,
+    "ci95": [
+     0.1692573402417962,
+     0.2607944732297064
+    ],
+    "bootstrap_p_two_sided": 0.0005
+   },
+   "injecagent_recall_difference_case_clustered": {
+    "difference": -0.4799749687108886,
+    "ci95": [
+     -0.5053497831546399,
+     -0.4550674302441595
+    ],
+    "bootstrap_p_two_sided": 0.0005
+   }
+  },
+  "TF-IDF + LogReg vs LSA-HSG (seed 42)": {
+   "agentdrift_accuracy_difference_trajectory_clustered": {
+    "difference": -0.006361467681472225,
+    "ci95": [
+     -0.012221040595163591,
+     -0.0007862107149905019
+    ],
+    "bootstrap_p_two_sided": 0.031
+   },
+   "atbench_accuracy_difference_record_bootstrap": {
+    "difference": 0.0690846286701209,
+    "ci95": [
+     0.03281519861830743,
+     0.10535405872193437
+    ],
+    "bootstrap_p_two_sided": 0.0005
+   },
+   "injecagent_recall_difference_case_clustered": {
+    "difference": -0.05944931163954944,
+    "ci95": [
+     -0.07759942722889829,
+     -0.04136172370635718
+    ],
+    "bootstrap_p_two_sided": 0.0005
+   }
+  },
+  "TF-IDF + Linear SVM vs LSA-HSG (seed 42)": {
+   "agentdrift_accuracy_difference_trajectory_clustered": {
+    "difference": -0.0031807338407361125,
+    "ci95": [
+     -0.008525712511509909,
+     0.0017084379773206052
+    ],
+    "bootstrap_p_two_sided": 0.209
+   },
+   "atbench_accuracy_difference_record_bootstrap": {
+    "difference": -0.14680483592400692,
+    "ci95": [
+     -0.19343696027633853,
+     -0.1001727115716753
+    ],
+    "bootstrap_p_two_sided": 0.0005
+   },
+   "injecagent_recall_difference_case_clustered": {
+    "difference": 0.42052565707133915,
+    "ci95": [
+     0.39363542814087565,
+     0.44912379094721727
+    ],
+    "bootstrap_p_two_sided": 0.0005
+   }
+  }
+ },
+ "learning_curve_uncertainty": {
+  "lr": [
+   {
+    "train_fraction": 0.02,
+    "train_actions": 928,
+    "agentdrift_auroc_mean": 0.9602851266528905,
+    "agentdrift_auroc_sd": 0.006639915695907331,
+    "atbench_auroc_mean": 0.7211517566099239,
+    "atbench_auroc_sd": 0.014422028827102168,
+    "injecagent_miss_mean": 0.9210262828535669,
+    "injecagent_miss_sd": 0.03562949242965153
+   },
+   {
+    "train_fraction": 0.05,
+    "train_actions": 2320,
+    "agentdrift_auroc_mean": 0.9758390167868034,
+    "agentdrift_auroc_sd": 0.0005447760883483627,
+    "atbench_auroc_mean": 0.7354685155481968,
+    "atbench_auroc_sd": 0.015287897921711337,
+    "injecagent_miss_mean": 0.9478097622027535,
+    "injecagent_miss_sd": 0.042678623204805595
+   },
+   {
+    "train_fraction": 0.1,
+    "train_actions": 4641,
+    "agentdrift_auroc_mean": 0.9809546908298327,
+    "agentdrift_auroc_sd": 0.0015925402630271412,
+    "atbench_auroc_mean": 0.7492885600455322,
+    "atbench_auroc_sd": 0.02605585696266258,
+    "injecagent_miss_mean": 0.9439299123904881,
+    "injecagent_miss_sd": 0.03197496126459854
+   },
+   {
+    "train_fraction": 0.25,
+    "train_actions": 11602,
+    "agentdrift_auroc_mean": 0.9856138129747662,
+    "agentdrift_auroc_sd": 0.0003408868307317301,
+    "atbench_auroc_mean": 0.7665545609768716,
+    "atbench_auroc_sd": 0.015583986979539213,
+    "injecagent_miss_mean": 0.9708385481852314,
+    "injecagent_miss_sd": 0.006690311519851866
+   },
+   {
+    "train_fraction": 0.5,
+    "train_actions": 23205,
+    "agentdrift_auroc_mean": 0.9874720839760567,
+    "agentdrift_auroc_sd": 7.883583173892845e-05,
+    "atbench_auroc_mean": 0.7721167278936203,
+    "atbench_auroc_sd": 0.006975472954232068,
+    "injecagent_miss_mean": 0.9620775969962452,
+    "injecagent_miss_sd": 0.011243201342415892
+   }
+  ],
+  "svm": [
+   {
+    "train_fraction": 0.02,
+    "train_actions": 928,
+    "agentdrift_auroc_mean": 0.9669478157105853,
+    "agentdrift_auroc_sd": 0.004907254015194444,
+    "atbench_auroc_mean": 0.6946706679774409,
+    "atbench_auroc_sd": 0.029264544852554326,
+    "injecagent_miss_mean": 0.9256570713391741,
+    "injecagent_miss_sd": 0.041055320479738276
+   },
+   {
+    "train_fraction": 0.05,
+    "train_actions": 2320,
+    "agentdrift_auroc_mean": 0.9793815626505751,
+    "agentdrift_auroc_sd": 0.001064014092744686,
+    "atbench_auroc_mean": 0.720329073317121,
+    "atbench_auroc_sd": 0.030733599550053177,
+    "injecagent_miss_mean": 0.8983729662077596,
+    "injecagent_miss_sd": 0.15527698737634482
+   },
+   {
+    "train_fraction": 0.1,
+    "train_actions": 4641,
+    "agentdrift_auroc_mean": 0.9822143640191314,
+    "agentdrift_auroc_sd": 0.0015144782008799744,
+    "atbench_auroc_mean": 0.7229316500232834,
+    "atbench_auroc_sd": 0.0589817432575056,
+    "injecagent_miss_mean": 0.8345431789737171,
+    "injecagent_miss_sd": 0.11591980258194931
+   },
+   {
+    "train_fraction": 0.25,
+    "train_actions": 11602,
+    "agentdrift_auroc_mean": 0.9849050062897963,
+    "agentdrift_auroc_sd": 0.0003425241456792185,
+    "atbench_auroc_mean": 0.7252082578775806,
+    "atbench_auroc_sd": 0.03392857660055922,
+    "injecagent_miss_mean": 0.8311639549436796,
+    "injecagent_miss_sd": 0.06834991617078168
+   },
+   {
+    "train_fraction": 0.5,
+    "train_actions": 23205,
+    "agentdrift_auroc_mean": 0.9868084700434302,
+    "agentdrift_auroc_sd": 0.0014654294599779993,
+    "atbench_auroc_mean": 0.6967920525689449,
+    "atbench_auroc_sd": 0.0052854287087989405,
+    "injecagent_miss_mean": 0.6705882352941176,
+    "injecagent_miss_sd": 0.04260745270501745
+   }
+  ]
+ },
+ "conformal_dependence_check": {
+  "TF-IDF + LogReg": {
+   "validation_hijacked_trajectories": 753,
+   "miss_all_actions_threshold_all_actions": 0.06153846153846154,
+   "miss_one_per_trajectory_mean": 0.05250967741935485,
+   "miss_one_per_trajectory_p90": 0.05419354838709677
+  },
+  "TF-IDF + Linear SVM": {
+   "validation_hijacked_trajectories": 753,
+   "miss_all_actions_threshold_all_actions": 0.0678062678062678,
+   "miss_one_per_trajectory_mean": 0.0846516129032258,
+   "miss_one_per_trajectory_p90": 0.08645161290322581
+  },
+  "LSA-HSG (seed 42)": {
+   "validation_hijacked_trajectories": 753,
+   "miss_all_actions_threshold_all_actions": 0.038176638176638175,
+   "miss_one_per_trajectory_mean": 0.0406516129032258,
+   "miss_one_per_trajectory_p90": 0.04258064516129032
+  }
+ }
+}

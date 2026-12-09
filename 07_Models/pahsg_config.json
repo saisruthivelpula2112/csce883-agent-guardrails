@@ -1,0 +1,47 @@
+{
+  "model": "PA-HSG",
+  "encoder": "microsoft/deberta-v3-base",
+  "lora": {
+    "r": 4,
+    "alpha": 8,
+    "dropout": 0.05,
+    "target_modules": [
+      "query_proj",
+      "value_proj"
+    ]
+  },
+  "hidden_size": 128,
+  "hierarchy": {
+    "layers": 1,
+    "heads": 4,
+    "causal": true
+  },
+  "roles": [
+    "pad",
+    "user_task",
+    "tool_observation",
+    "agent_action"
+  ],
+  "cpu_pilot_run": {
+    "train_examples": 200,
+    "balanced": true,
+    "epochs": 1,
+    "batch_size": 1,
+    "max_steps": 4,
+    "history": 2,
+    "max_tokens": 64,
+    "seed": 42
+  },
+  "gpu_full_run_colab_v2": {
+    "train_examples": "all (46,410)",
+    "epochs": 1,
+    "batch_size": 1,
+    "max_steps": 8,
+    "history_size": 6,
+    "max_tokens": 128,
+    "save_every": 200,
+    "seed": 42,
+    "status": "32,600 / 46,410 steps at last checkpoint",
+    "checkpoint_location": "Google Drive: MyDrive/CSCE883_Colab/pahsg_colab_v2_full_seed42/"
+  }
+}

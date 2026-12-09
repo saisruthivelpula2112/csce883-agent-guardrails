@@ -1,0 +1,20 @@
+{
+  "test_examples": 8803,
+  "lr_only_correct": 84,
+  "svm_only_correct": 139,
+  "mcnemar_exact_p": 0.0002803831085192211,
+  "auprc_lr": 0.9675866350594489,
+  "auprc_svm": 0.9685282059756993,
+  "auroc_lr": 0.989400076318351,
+  "auroc_svm": 0.9883502139177507,
+  "auprc_diff_lr_minus_svm": -0.0009415709162504671,
+  "auprc_diff_95ci_trajectory_bootstrap": [
+    -0.0030650812968924914,
+    0.001199981240743249
+  ],
+  "thresholds": {
+    "lr": 0.4730380521863853,
+    "svm": 0.5204644966025033
+  },
+  "note": "Thresholds at 5% validation FPR; SVM scores are sigmoid of margins (uncalibrated)."
+}

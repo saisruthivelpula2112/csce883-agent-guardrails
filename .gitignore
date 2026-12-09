@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+*.zip
+
+# Sensitive benchmark files
+**/potentially_sensitive_actions.csv
+**/false_negatives.csv
+**/atbench_original.jsonl
+.env
+.env.*
+
+05_Results/earlier_development/

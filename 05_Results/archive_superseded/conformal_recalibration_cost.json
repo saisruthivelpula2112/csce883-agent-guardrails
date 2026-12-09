@@ -1,0 +1,7 @@
+{
+  "agentdrift_test_review_rate_after_25_example_injecagent_recalibration_alpha_0.05": {
+    "LR": 0.35720947404293996,
+    "SVM": 0.3880438486879473
+  },
+  "note": "mean over 200 random draws of 25 InjecAgent attacker calls; BLOCK threshold unchanged"
+}

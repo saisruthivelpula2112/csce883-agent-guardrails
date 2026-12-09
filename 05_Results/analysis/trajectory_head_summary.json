@@ -1,0 +1,74 @@
+{
+  "maxpool": {
+    "agentdrift_traj_auroc": "0.993 \u00b1 0.000",
+    "atbench_auroc": "0.655 \u00b1 0.046",
+    "gap1": "0.338 \u00b1 0.046"
+  },
+  "head": {
+    "agentdrift_traj_auroc": "0.982 \u00b1 0.002",
+    "atbench_auroc": "0.644 \u00b1 0.072",
+    "gap1": "0.339 \u00b1 0.070"
+  },
+  "note": "Both rows come from the same three jointly trained models. Trajectory label: contains any hijacked step; all tool actions of a test trajectory are scored (this all-step definition gives slightly higher max-pooled AUROC than the benign/hijacked-only value in Table 4).",
+  "text": "<b>Trajectory-risk head.</b> The trained head does not beat max-pooling: it ranks AgentDrift trajectories slightly worse (0.982 \u00b1 0.002 vs 0.993 \u00b1 0.000), transfers no better to ATBench (0.644 \u00b1 0.072 vs 0.655 \u00b1 0.046) and leaves Gap 1 unchanged (0.339 \u00b1 0.070 vs 0.338 \u00b1 0.046), with larger variation across seeds. On ATBench its scores fall in a narrow, overlapping band (seed means 0.49-0.59 for safe records, 0.56-0.66 for indirect injections), so a separate trajectory objective learns the same AgentDrift-specific signal; how step scores are aggregated is not the cause of the gap.",
+  "raw": {
+    "maxpool": {
+      "agentdrift_traj_auroc": {
+        "per_seed": [
+          0.9927438089723065,
+          0.9930333480941512,
+          0.9935729127635657
+        ],
+        "mean": 0.9931166899433412,
+        "sd": 0.00042078815577425977
+      },
+      "atbench_auroc": {
+        "per_seed": [
+          0.6340611579655405,
+          0.7069384798468463,
+          0.6228850830444455
+        ],
+        "mean": 0.6546282402856108,
+        "sd": 0.04564533968408903
+      },
+      "gap1": {
+        "per_seed": [
+          0.358682651006766,
+          0.2860948682473049,
+          0.3706878297191203
+        ],
+        "mean": 0.33848844965773034,
+        "sd": 0.045769494302832905
+      }
+    },
+    "head": {
+      "agentdrift_traj_auroc": {
+        "per_seed": [
+          0.9816541199713867,
+          0.984742310181558,
+          0.9798535272677726
+        ],
+        "mean": 0.9820833191402393,
+        "sd": 0.0024724903517380215
+      },
+      "atbench_auroc": {
+        "per_seed": [
+          0.591659336679257,
+          0.726147358617478,
+          0.6127179593315051
+        ],
+        "mean": 0.6435082182094133,
+        "sd": 0.07233800551950761
+      },
+      "gap1": {
+        "per_seed": [
+          0.3899947832921298,
+          0.25859495156407997,
+          0.36713556793626756
+        ],
+        "mean": 0.33857510093082577,
+        "sd": 0.07020152527699558
+      }
+    }
+  }
+}

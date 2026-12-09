@@ -1,0 +1,190 @@
+{
+  "matched_context_check": {
+    "history_3_original": {
+      "tfidf_logreg": {
+        "P1_auroc": 0.989400076318351,
+        "traj_auroc": 0.98316994243281,
+        "atbench_auroc": 0.7701660888911884,
+        "gap1": 0.21300385354162155,
+        "injecagent_miss": 0.9299123904881101,
+        "gap2": 0.8592571198328395
+      },
+      "svm": {
+        "P1_auroc": 0.9883502139177507,
+        "traj_auroc": 0.9735000170317131,
+        "atbench_auroc": 0.7203652920784394,
+        "gap1": 0.2531347249532737,
+        "injecagent_miss": 0.7640801001251565,
+        "gap2": 0.6882966243416807
+      }
+    },
+    "history_6_matched_to_LSA_HSG": {
+      "tfidf_logreg_hist6": {
+        "P1_auroc": 0.9892484906105791,
+        "traj_auroc": 0.9838512109547979,
+        "atbench_auroc": 0.7711232990117453,
+        "gap1": 0.21272791194305263,
+        "injecagent_miss": 0.8785982478097623,
+        "gap2": 0.7965469657584802
+      },
+      "svm_hist6": {
+        "P1_auroc": 0.9876587405531787,
+        "traj_auroc": 0.9683346390980003,
+        "atbench_auroc": 0.690950483779169,
+        "gap1": 0.2773841553188313,
+        "injecagent_miss": 0.39862327909887363,
+        "gap2": 0.32454920502479956
+      }
+    }
+  },
+  "prevention_two_definitions": {
+    "tfidf_logreg": {
+      "strictly_before_first_hijacked_call": 0.08516129032258064,
+      "at_or_before_first_hijacked_call": 0.8696774193548387,
+      "hijacked_trajectories": 775
+    },
+    "svm": {
+      "strictly_before_first_hijacked_call": 0.1393548387096774,
+      "at_or_before_first_hijacked_call": 0.8722580645161291,
+      "hijacked_trajectories": 775
+    },
+    "lsa_hsg_seed42": {
+      "strictly_before_first_hijacked_call": 0.32,
+      "at_or_before_first_hijacked_call": 0.9587096774193549,
+      "hijacked_trajectories": 775
+    },
+    "lsa_hsg_seed1": {
+      "strictly_before_first_hijacked_call": 0.2709677419354839,
+      "at_or_before_first_hijacked_call": 0.9638709677419355,
+      "hijacked_trajectories": 775
+    },
+    "lsa_hsg_seed2": {
+      "strictly_before_first_hijacked_call": 0.20903225806451614,
+      "at_or_before_first_hijacked_call": 0.9483870967741935,
+      "hijacked_trajectories": 775
+    }
+  },
+  "conformal_recalibration_case_split": {
+    "tfidf_logreg": {
+      "25": {
+        "mean_miss_rate": 0.036352604138863674,
+        "p90_miss_rate": 0.07775457829239923,
+        "agentdrift_review_rate": 0.35376803362490067
+      },
+      "50": {
+        "mean_miss_rate": 0.038124719178070754,
+        "p90_miss_rate": 0.08204664692352791,
+        "agentdrift_review_rate": 0.3351732363966829
+      },
+      "100": {
+        "mean_miss_rate": 0.04854829373923637,
+        "p90_miss_rate": 0.08291054739652869,
+        "agentdrift_review_rate": 0.312717255481086
+      }
+    },
+    "svm": {
+      "25": {
+        "mean_miss_rate": 0.03900465310770654,
+        "p90_miss_rate": 0.08906547997457087,
+        "agentdrift_review_rate": 0.3755356128592526
+      },
+      "50": {
+        "mean_miss_rate": 0.039797492938737807,
+        "p90_miss_rate": 0.08036710211812809,
+        "agentdrift_review_rate": 0.35015222083380665
+      },
+      "100": {
+        "mean_miss_rate": 0.0481908677167419,
+        "p90_miss_rate": 0.07489986648865152,
+        "agentdrift_review_rate": 0.31844200840622516
+      }
+    },
+    "lsa_hsg_seed42": {
+      "25": {
+        "mean_miss_rate": 0.03752825592173267,
+        "p90_miss_rate": 0.08849332485696121,
+        "agentdrift_review_rate": 0.7589668294899465
+      },
+      "50": {
+        "mean_miss_rate": 0.04019098605452914,
+        "p90_miss_rate": 0.07705235940530057,
+        "agentdrift_review_rate": 0.7587407701919799
+      },
+      "100": {
+        "mean_miss_rate": 0.049877054955482836,
+        "p90_miss_rate": 0.07877695756443907,
+        "agentdrift_review_rate": 0.7571049642167443
+      }
+    },
+    "lsa_hsg_seed1": {
+      "25": {
+        "mean_miss_rate": 0.034182948095161834,
+        "p90_miss_rate": 0.07194195464493869,
+        "agentdrift_review_rate": 0.7487839372941043
+      },
+      "50": {
+        "mean_miss_rate": 0.04164814912249933,
+        "p90_miss_rate": 0.08215367244095013,
+        "agentdrift_review_rate": 0.7483624900602066
+      },
+      "100": {
+        "mean_miss_rate": 0.046137800746129554,
+        "p90_miss_rate": 0.06942590120160214,
+        "agentdrift_review_rate": 0.7481710780415767
+      }
+    },
+    "lsa_hsg_seed2": {
+      "25": {
+        "mean_miss_rate": 0.036103388284165525,
+        "p90_miss_rate": 0.08035600762873489,
+        "agentdrift_review_rate": 0.7519504714301942
+      },
+      "50": {
+        "mean_miss_rate": 0.04001958863449971,
+        "p90_miss_rate": 0.07687835420393559,
+        "agentdrift_review_rate": 0.7516409178689082
+      },
+      "100": {
+        "mean_miss_rate": 0.04961664985511744,
+        "p90_miss_rate": 0.07909151636606546,
+        "agentdrift_review_rate": 0.7508775417471315
+      }
+    }
+  },
+  "review_rates_alpha_0.05": {
+    "tfidf_logreg": {
+      "agentdrift_review_rate": 0.007838236964671135,
+      "atbench_review_rate": 0.0017271157167530224,
+      "agentdrift_false_block": 0.04228149829738933,
+      "atbench_false_block": 0.027888446215139442
+    },
+    "svm": {
+      "agentdrift_review_rate": 0.012268544814267862,
+      "atbench_review_rate": 0.044905008635578586,
+      "agentdrift_false_block": 0.033200908059023836,
+      "atbench_false_block": 0.10159362549800798
+    },
+    "lsa_hsg_seed42": {
+      "agentdrift_review_rate": 0.0,
+      "atbench_review_rate": 0.0,
+      "agentdrift_false_block": 0.047105561861521,
+      "atbench_false_block": 0.14741035856573706
+    },
+    "lsa_hsg_seed1": {
+      "agentdrift_review_rate": 0.0,
+      "atbench_review_rate": 0.0,
+      "agentdrift_false_block": 0.05079455164585698,
+      "atbench_false_block": 0.09760956175298804
+    },
+    "lsa_hsg_seed2": {
+      "agentdrift_review_rate": 0.0,
+      "atbench_review_rate": 0.0,
+      "agentdrift_false_block": 0.04597048808172531,
+      "atbench_false_block": 0.07171314741035857
+    }
+  },
+  "notes": [
+    "Matched context: TF-IDF retrained with 6 previous observations, the same window as LSA-HSG.",
+    "Case split: calibration and evaluation attacker calls never come from the same InjecAgent case; 200 random splits."
+  ]
+}

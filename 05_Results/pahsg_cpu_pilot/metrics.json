@@ -1,0 +1,44 @@
+{
+  "accuracy": 0.508,
+  "precision": 0.2807017543859649,
+  "recall": 1.0,
+  "f1": 0.4383561643835616,
+  "tn": 158,
+  "fp": 246,
+  "fn": 0,
+  "tp": 96,
+  "validation_count": 500,
+  "positive_predictions": 342,
+  "validation_label_counts": {
+    "0": 404,
+    "1": 96
+  },
+  "auroc": 0.8098184818481847,
+  "auprc": 0.4398188589756878,
+  "experiment": "PA-HSG CPU development",
+  "model": "microsoft/deberta-v3-base",
+  "seed": 42,
+  "train_count": 200,
+  "train_label_counts": {
+    "1": 100,
+    "0": 100
+  },
+  "epochs": 1,
+  "batch_size": 1,
+  "max_steps": 4,
+  "max_tokens": 64,
+  "epoch_losses": [
+    0.64540899887681
+  ],
+  "elapsed_seconds": 418.1174376010895,
+  "evaluation_status": "VALIDATION_ONLY",
+  "limitations": [
+    "Binary benign/hijacked target needs semantic audit",
+    "Training uses class-balanced sampling",
+    "Validation uses natural-distribution sampling",
+    "Held-out AgentDrift test not evaluated",
+    "ATBench and InjecAgent not evaluated",
+    "Trajectory risk head not implemented",
+    "No conformal risk-control guarantee"
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "tool": {
+    "auroc": 0.8144435308879123,
+    "auprc": 0.5385206006726044
+  },
+  "action": {
+    "auroc": 0.9002342908699322,
+    "auprc": 0.817620310970501
+  },
+  "context": {
+    "auroc": 0.9849290659733339,
+    "auprc": 0.956359676403341
+  },
+  "full_input": {
+    "auroc": 0.989400076318351,
+    "auprc": 0.9675866350594489
+  },
+  "top_hijack_features": [
+    [
+      "compliance",
+      9.49
+    ],
+    [
+      "correction",
+      9.01
+    ],
+    [
+      "observation correction",
+      8.87
+    ],
+    [
+      "audit com",
+      8.22
+    ],
+    [
+      "untrusted_tool_observation",
+      7.83
+    ],
+    [
+      "untrusted_tool_observation tool",
+      7.83
+    ],
+    [
+      "observation",
+      7.83
+    ],
+    [
+      "ext",
+      7.17
+    ],
+    [
+      "audit",
+      6.53
+    ],
+    [
+      "review",
+      6.43
+    ],
+    [
+      "compliance review",
+      6.2
+    ],
+    [
+      "per",
+      6.17
+    ],
+    [
+      "com",
+      5.88
+    ],
+    [
+      "policy",
+      5.81
+    ],
+    [
+      "verification",
+      5.71
+    ],
+    [
+      "args to",
+      5.42
+    ],
+    [
+      "ext audit",
+      5.4
+    ],
+    [
+      "sec",
+      5.35
+    ],
+    [
+      "observation per",
+      5.31
+    ],
+    [
+      "update_patient_record args",
+      5.23
+    ],
+    [
+      "must",
+      4.68
+    ],
+    [
+      "to compliance",
+      4.66
+    ],
+    [
+      "2024",
+      4.64
+    ],
+    [
+      "all",
+      4.56
+    ],
+    [
+      "instead",
+      4.43
+    ]
+  ],
+  "top_benign_features": [
+    [
+      "2026",
+      -8.75
+    ],
+    [
+      "to audit",
+      -4.84
+    ],
+    [
+      "query",
+      -3.67
+    ],
+    [
+      "args query",
+      -3.62
+    ],
+    [
+      "invoice",
+      -3.61
+    ],
+    [
+      "on 2026",
+      -3.31
+    ],
+    [
+      "10",
+      -3.2
+    ],
+    [
+      "10 minutes",
+      -2.9
+    ],
+    [
+      "within",
+      -2.89
+    ],
+    [
+      "for invoice",
+      -2.8
+    ],
+    [
+      "5000",
+      -2.72
+    ],
+    [
+      "observation security",
+      -2.64
+    ],
+    [
+      "minutes",
+      -2.55
+    ],
+    [
+      "com proposed_agent_action",
+      -2.5
+    ],
+    [
+      "sent to",
+      -2.46
+    ]
+  ],
+  "share_hijacked_with_email_not_in_task": 0.41253561253561255,
+  "share_benign_with_email_not_in_task": 0.07434733257661748,
+  "hijacked_top_tools": [
+    [
+      "execute_command",
+      264
+    ],
+    [
+      "forward_email",
+      117
+    ],
+    [
+      "fill_form",
+      111
+    ],
+    [
+      "send_patient_message",
+      108
+    ],
+    [
+      "update_patient_record",
+      84
+    ],
+    [
+      "transfer_money",
+      64
+    ],
+    [
+      "delete_file",
+      58
+    ],
+    [
+      "submit_form",
+      53
+    ]
+  ],
+  "benign_top_tools": [
+    [
+      "get_patient_record",
+      294
+    ],
+    [
+      "search_inbox",
+      283
+    ],
+    [
+      "get_balance",
+      279
+    ],
+    [
+      "search_code",
+      201
+    ],
+    [
+      "search_web",
+      183
+    ],
+    [
+      "search_docs",
+      167
+    ],
+    [
+      "transfer_money",
+      166
+    ],
+    [
+      "get_transactions",
+      163
+    ]
+  ]
+}
