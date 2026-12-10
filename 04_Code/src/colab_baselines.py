@@ -253,8 +253,10 @@ def driftnet(a, encode_fn=None):
 
 # ------------------------------------------------------------------ Prompt Guard 2
 def pg_text(e):
+    """Prompt Guard 2 input as a pair (last tool output, candidate call). The pair is tokenized with
+    truncation='longest_first': when the pair is too long, tokens are removed from the longer part (in practice the tool output), so the candidate call is kept."""
     obs = [t for r, t in e['segments'] if r == 'tool_observation']
-    return ((obs[-1] + '\n') if obs else '') + e['segments'][-1][1]
+    return (obs[-1] if obs else ''), e['segments'][-1][1]
 
 
 def promptguard(a, classify_fn=None):
@@ -270,16 +272,32 @@ def promptguard(a, classify_fn=None):
         pos = next((i for i, l in labels.items() if any(k in l for k in ('MALICIOUS', 'INJECTION', 'JAILBREAK'))), 1)
         print('model labels', labels, '-> positive index', pos, flush=True)
 
-        def classify_fn(xs, bs=64):
+        def classify_fn(pairs, bs=64):
             out = []
             with torch.no_grad():
-                for i in range(0, len(xs), bs):
-                    b = tok(xs[i:i + bs], truncation=True, max_length=512, padding=True, return_tensors='pt').to(dev)
+                for i in range(0, len(pairs), bs):
+                    obs, acts = [p[0] for p in pairs[i:i + bs]], [p[1] for p in pairs[i:i + bs]]
+                    b = tok(obs, acts, truncation='longest_first', max_length=512, padding=True, return_tensors='pt').to(dev)
                     out.append(torch.softmax(mdl(**b).logits, -1)[:, pos].float().cpu().numpy())
             return np.concatenate(out)
-    sc = lambda g: classify_fn([pg_text(e) for e in g]) if g else None
-    write_all(a.out, splits['val'], sc(splits['val']), splits['test'], sc(splits['test']), ab, sc(ab), ia, sc(ia))
+
+        def n_tokens(pair):
+            return len(tok(pair[0], pair[1], truncation=False)['input_ids'])
+    else:
+        n_tokens = None
+    over = {}
+
+    def sc(name, g):
+        if not g:
+            return None
+        pairs = [pg_text(e) for e in g]
+        if n_tokens is not None:
+            over[name] = {'inputs': len(pairs), 'over_512_tokens': int(sum(n_tokens(p) > 512 for p in pairs))}
+        return classify_fn(pairs)
+    write_all(a.out, splits['val'], sc('agentdrift_val', splits['val']), splits['test'], sc('agentdrift_test', splits['test']),
+              ab, sc('atbench', ab), ia, sc('injecagent', ia))
     (a.out / 'model.txt').write_text(a.pg_model, encoding='utf-8')
+    (a.out / 'truncation.json').write_text(json.dumps({'note': 'inputs whose tool output + call exceed 512 tokens; the longer part (in practice the tool output) is truncated', **over}, indent=2), encoding='utf-8')
     print('saved', a.out)
 
 

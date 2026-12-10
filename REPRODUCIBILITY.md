@@ -19,7 +19,7 @@ Open `04_Code/notebooks/CSCE883_Finish_GPU_Experiments.ipynb` and run it top to 
 |---|---|---|
 | DriftNet reproduction, frozen MPNet, seeds 42/1/2 | `colab_baselines.py driftnet --encoder mpnet --seed S --epochs 5` | `driftnet_mpnet_seedS/` |
 | Prompt Guard 2 zero-shot | `colab_baselines.py promptguard` | `promptguard2/` |
-| PA-HSG full data (resume from step 32,600) and evaluation | `project_train_colab_v2.py --resume ...`, then `pahsg_cross_benchmark_eval.py --model-dir ...` | `pahsg_v2_full/` |
+| PA-HSG full data: training (complete, 46,410 steps) and evaluation (pending) | `pahsg_train_gpu.py` (training); evaluation: `04_Code/notebooks/CSCE883_Evaluate_PAHSG.ipynb` (`pahsg_cross_benchmark_eval.py --model-dir ...`) | `pahsg_v2_full/` |
 | PA-HSG with trajectory head, 3 seeds, provenance and argument ablations | `pahsg_train_gpu.py --train-examples 8000 --seed S [--no-provenance / --flatten-args]` | `pahsg_{full,noprov,flatargs}_seedS/` |
 
 Copy the result folders into `results/` and rerun steps 3-4 of `run_all_cpu.sh` (or `all_models_analysis.py`, `make_figures.py`, `build_paper.py + build_supplementary.py`): the new models enter every table and figure automatically.

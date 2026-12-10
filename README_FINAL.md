@@ -47,4 +47,4 @@ See `REPRODUCIBILITY.md` (one command reproduces all CPU results), `METRICS_AND_
 
 ## Status of unfinished experiments
 Complete: TF-IDF LogReg and Linear SVM, LSA-HSG (3 seeds) with every proposal metric; Gap 1 and Gap 2; security metrics; conformal analysis with case-level recalibration; calibration per benchmark; McNemar and bootstrap statistics; provenance and argument ablations, trajectory-risk head (LSA-HSG, 3 seeds); shortcut, counterfactual, tool, domain, learning-curve, threshold, delay and case-study analyses.
-Pending (GPU; code complete and tested end to end on CPU; one notebook runs all): PA-HSG full-data evaluation (training complete: 46,410 / 46,410 steps, validation AUROC 0.995), PA-HSG 3 seeds with trajectory head and ablations, DriftNet with MPNet (3 seeds), Prompt Guard 2. These are reported as pending, never as results.
+Pending (GPU; code complete and tested end to end on CPU; one notebook runs all): PA-HSG full-data evaluation (training complete: 46,410 / 46,410 steps), PA-HSG 3 seeds with trajectory head and ablations, DriftNet with MPNet (3 seeds), Prompt Guard 2. These are reported as pending, never as results.

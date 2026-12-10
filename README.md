@@ -19,7 +19,7 @@ We train prompt-injection detectors on AgentDrift and test them zero-shot on ATB
 | Folder | What it holds |
 |---|---|
 | `01_Report/` | `CSCE883_Final_Report.pdf` (7-page report) and `CSCE883_Supplementary_Material.pdf` (extended results) |
-| `02_Presentation/` | 15-slide deck (`.pptx` and `.pdf`), speaking notes, backup slides, deck build scripts |
+| `02_Presentation/` | 15-slide deck (`.pptx` and `.pdf`), backup slides, deck build scripts |
 | `03_Proposal/` | Project proposal |
 | `04_Code/` | `src/` holds every experiment, analysis, figure and report script. `pahsg/` holds the PA-HSG model. `notebooks/` holds the Colab notebooks, including a one-pass notebook for the pending GPU runs |
 | `05_Results/` | Experiment logs (`logs/`), per-example score CSVs and metric JSONs (`runs/`, `analysis/`) |
@@ -45,4 +45,4 @@ This is an individual project. Sai Sruthi Velpula is the only group member and i
 The datasets keep their original licences: AgentDrift CC BY 4.0, ATBench Apache-2.0, InjecAgent MIT (see `08_Data/README.md`).
 
 ## Public repository exclusions
-Raw ATBench data and earlier development outputs are excluded because they contain potential credentials. See DATASETS.md and REPRODUCIBILITY.md for dataset sources and reproduction instructions.
+Two folders are in the submitted ZIP but not in the public GitHub repository: the raw ATBench file (`08_Data/atbench/atbench_original.jsonl`) and `05_Results/earlier_development/`. They contain strings shaped like access keys (for example `AKIA...` and `sk-...`). These are fake keys that are part of the synthetic benchmark trajectories, not real credentials, but GitHub's secret scanning flags them. ATBench is public under Apache-2.0: https://huggingface.co/datasets/AI45Research/ATBench. Its SHA-256 checksum is in `08_Data/SHA256SUMS.txt`, so a downloaded copy can be checked against the one used here.

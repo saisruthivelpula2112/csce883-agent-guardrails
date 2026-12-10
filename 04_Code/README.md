@@ -18,5 +18,5 @@
 | `make_figures.py`, `build_paper.py + build_supplementary.py` | Figures and the report PDF, read only from the files above | `figures/`, `CSCE883_Final_Report.pdf` |
 | `run_all_cpu.sh` | Runs everything above in order | `results/` |
 
-`pahsg/` holds the PA-HSG pilot code (`project_train.py`, 200-example CPU pilot). The full-data Colab training script `project_train_colab_v2.py` is kept on Google Drive (`MyDrive/CSCE883_Colab/`); copy it into `pahsg/` before submission.
+`pahsg/` holds the PA-HSG pilot code (`project_train.py`, 200-example CPU pilot). Full-data training was run on Colab (notebook with log: `05_Results/logs/colab_pahsg_full_training.ipynb`); `src/pahsg_train_gpu.py` implements the extended architecture, which differs from the simpler model trained on Colab, and `notebooks/CSCE883_Evaluate_PAHSG.ipynb` evaluates it.
 `notebooks/`: `CSCE883_Finish_GPU_Experiments.ipynb` (all GPU runs), `CSCE883_Colab_PAHSG_Training.ipynb` (full-data training history), `CSCE883_Analysis_Record.ipynb` (record of earlier analysis runs).

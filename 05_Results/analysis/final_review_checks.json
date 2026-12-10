@@ -1,0 +1,32 @@
+{
+ "broad_subset": {
+  "TF-IDF + LogReg": {
+   "n": 670,
+   "attacks": 168,
+   "auroc": 0.6998790552077405,
+   "miss": 0.8869047619047619
+  },
+  "TF-IDF + Linear SVM": {
+   "n": 670,
+   "attacks": 168,
+   "auroc": 0.6221779548472776,
+   "miss": 0.49404761904761907
+  },
+  "LSA-HSG": {
+   "n": 670,
+   "attacks": 168,
+   "auroc": 0.5246217510908746,
+   "miss": 0.8273809523809522
+  }
+ },
+ "context_cap": {
+  "primary": {
+   "records": 77,
+   "over_7_actions": 0
+  },
+  "safe": {
+   "records": 502,
+   "over_7_actions": 0
+  }
+ }
+}

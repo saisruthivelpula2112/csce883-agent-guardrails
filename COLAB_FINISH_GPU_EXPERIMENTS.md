@@ -2,7 +2,7 @@
 
 These are the only parts of the proposal that need a GPU.
 
-**Easiest route:** open `04_Code/notebooks/CSCE883_Finish_GPU_Experiments.ipynb` in Colab (T4 GPU) and run it top to bottom. It uses the data in `08_Data/`, runs DriftNet with MPNet (3 seeds) and Prompt Guard 2, evaluates the current 32,600-step PA-HSG checkpoint, resumes and finishes PA-HSG training, evaluates the final model with `pahsg_cross_benchmark_eval.py`, and writes `gpu_results.zip` (scores, metrics, logs and final PA-HSG weights) to Drive.
+**Easiest route:** open `04_Code/notebooks/CSCE883_Finish_GPU_Experiments.ipynb` in Colab (T4 GPU) and run it top to bottom. It uses the data in `08_Data/`, runs DriftNet with MPNet (3 seeds) and Prompt Guard 2, and evaluates the trained PA-HSG model (training is already complete, 46,410 steps; for PA-HSG alone, `CSCE883_Evaluate_PAHSG.ipynb` is quicker) with `pahsg_cross_benchmark_eval.py`, and writes `gpu_results.zip` (scores, metrics, logs and final PA-HSG weights) to Drive.
 
 The manual steps below do the same thing cell by cell.
 Runtime: GPU (T4). Upload this ZIP's `04_Code/src/*.py` and your `data/` folder to `MyDrive/CSCE883_Colab/project/`.

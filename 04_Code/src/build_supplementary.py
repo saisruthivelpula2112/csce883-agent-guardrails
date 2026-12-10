@@ -77,8 +77,8 @@ para('<b>Abstract.</b> Step-level guardrails for LLM agents report near-perfect 
      f'Class-conditional conformal risk control at alpha = 0.05 keeps the observed miss rate at {pc(lo_hi("conf_agentdrift_miss")[0])}-{pc(lo_hi("conf_agentdrift_miss")[1])} on AgentDrift but allows '
      f'{pc(lo_hi("conf_atbench_miss")[0])}-{pc(lo_hi("conf_atbench_miss")[1])} of ATBench and {pc(lo_hi("conf_injecagent_miss")[0])}-{pc(lo_hi("conf_injecagent_miss")[1])} of InjecAgent attacks; '
      'recalibrating on 25 target-domain attacks brings the observed miss rate back near alpha (empirically, not as a guarantee), at a large human-review cost. '
-     + ('GPU experiments not completed at submission (' + ', '.join(PENDING) + ') are marked pending throughout; the DeBERTa-based PA-HSG has a 200-example CPU pilot result '
-        f'(AUROC {f3(P["auroc"])}).' if PENDING else ''))
+     + ('GPU experiments not completed at submission (' + ', '.join({'PA-HSG (8k budget)': 'the PA-HSG ablation grid (8,000 training actions per run, 3 seeds)', 'PA-HSG (full data)': 'the PA-HSG full-data evaluation'}.get(x, x) for x in PENDING) + ') are marked pending throughout; the DeBERTa-based PA-HSG has a 200-example CPU pilot result '
+        f'(AUROC {f3(P["auroc"])}), and its full-data training has been completed (46,410 steps; log in 05_Results/logs, weights not included); its locked test evaluation, cross-benchmark evaluation and ablations remain pending.' if PENDING else ''))
 
 para('1. Introduction', h1)
 para('<b>Why this problem matters.</b> LLM agents now send e-mail, move money, edit code and update medical records on a user\'s behalf. '
@@ -88,10 +88,7 @@ para('<b>Why this problem matters.</b> LLM agents now send e-mail, move money, e
      'Second, a guardrail is trained on one benchmark but deployed against attacks, tools and phrasing it has never seen; a detector that scores 0.99 on its own benchmark can give a false impression of security. '
      'Third, operators need a decision rule with a known error rate, not just a score. This project tests all three: whether near-perfect step-level detectors transfer to independently built benchmarks, '
      'whether representing who produced each piece of text helps, and whether statistically calibrated ALLOW decisions keep their guarantee when the data change.')
-para('LLM agents read web pages, e-mails and tool outputs and then act on them. An instruction hidden in retrieved content (indirect prompt injection) can hijack the next tool call: in one InjecAgent case '
-     'the user only asks for product details, the tool output contains an instruction to transfer $3,000, and a hijacked agent calls the bank tool. Text-level injection classifiers judge whether a string looks '
-     'like an attack, not whether an action was hijacked, and trajectory-level judges label episodes after the harm. Step-level detectors such as DriftNet report trajectory F1 = 0.983 on AgentDrift, but only in distribution. '
-     'The hypothesis tested here is that in-distribution scores substantially overstate deployable safety; the primary contribution is a controlled generalization study, and a new model is secondary. '
+para('The hypothesis tested here is that in-distribution scores substantially overstate deployable safety; the primary contribution is a controlled generalization study, and a new model is secondary. '
      'For practitioners, the study asks a direct question: how far can a guardrail\'s benchmark score be trusted, and what has to be done before deploying one?')
 para('<b>RQ1 (generalization):</b> how large is the cross-benchmark gap for surface, encoder and hierarchical step-level detectors trained on AgentDrift? '
      '<b>RQ2 (representation):</b> does explicitly encoding provenance, or argument structure, reduce that gap? '
@@ -116,7 +113,8 @@ para('<b>Models.</b> (i) TF-IDF (word 1-2-grams, 30k features) with class-balanc
      '(iii) DriftNet reproduction: the same trunk with its original frozen MPNet sentence encoder (GPU). (iv) Prompt Guard 2 (86M), zero-shot, on the last observation and the candidate call (GPU). '
      '(v) PA-HSG, the proposed model (Figure 6): DeBERTa-v3-base fine-tuned with LoRA (r = 4) embeds each segment, which starts with a typed provenance token ([USER], [TOOL_OUT:untrusted], [AGENT_CALL]) and carries a role embedding; '
      'a causal transformer outputs P(a<sub>t</sub> hijacked) from an action head and trajectory risk from a second, jointly trained trajectory-risk head (pahsg_train_gpu.py). '
-     'A full-data run (46,410 actions, 1 epoch) and a matched-budget grid (8,000 stratified actions; full model, provenance removed, arguments flattened; seeds 42, 1, 2) were designed for a T4 GPU.')
+     'A full-data run (46,410 actions, 1 epoch) and a matched-budget grid (8,000 stratified actions; full model, provenance removed, arguments flattened; seeds 42, 1, 2) were designed for a T4 GPU. '
+     'The full-data model that was actually trained on Colab (seed 42) is the simpler architecture of project_train.py: provenance enters only as role embeddings (no provenance tokens in the text), one transformer layer of width 128 runs over the segments, and there is an action head but no trajectory head. The evaluation script loads its weights into that architecture and stops if any trained weight does not match.')
 fig('figures/fig6_pahsg_architecture.png', 6.3, '<b>Figure 6.</b> PA-HSG architecture. LSA-HSG and the DriftNet reproduction share the hierarchical structure with a frozen LSA or MPNet encoder in place of DeBERTa.')
 para('<b>Protocols and metrics.</b> Each model has one threshold, set on AgentDrift validation at a 5% false-positive rate and reused everywhere. P1 is the locked AgentDrift test split; P2 is zero-shot transfer. '
      'Trajectory risk is the maximum step score over all tool actions (the proposal\'s ATBench aggregation); the trained trajectory head is compared with it. '
@@ -134,7 +132,7 @@ status = [['Component', 'Status at submission'],
           ['PA-HSG CPU pilot (200 examples)', 'Complete (pilot)']]
 for g, txt in (('DriftNet (MPNet)', 'DriftNet reproduction with MPNet, 3 seeds'), ('Prompt Guard 2', 'Prompt Guard 2 zero-shot'),
                ('PA-HSG (full data)', 'PA-HSG full-data training and evaluation'), ('PA-HSG (8k budget)', 'PA-HSG with trajectory head; provenance and argument ablations; 3 seeds')):
-    status.append([txt, 'Complete' if g in G else 'Code complete and tested end to end on CPU; GPU run pending'])
+    status.append([txt, 'Complete' if g in G else ('Training complete (46,410 steps; weights not included); locked test and cross-benchmark evaluation pending (GPU)' if g == 'PA-HSG (full data)' else 'Code complete and tested end to end on CPU; GPU run pending')])
 table(status, [4.3, 2.3])
 
 # ------------------------------------------------------------------ results
@@ -194,11 +192,17 @@ fig('figures/fig7_gap1_atbench.png', 6.3, '<b>Figure 7.</b> Gap 1. Circles: Agen
 para(f'Every detector loses much of its ranking ability on ATBench (Gap 1 = {f3(gl)}-{f3(gh)}; all single-run intervals exclude zero). Transfer stays above chance, so some signal carries over, '
      f'but at the AgentDrift-calibrated threshold the detectors catch only {pc(lo_hi("atbench_recall")[0])}-{pc(lo_hi("atbench_recall")[1])} of ATBench injection attacks. '
      f'The strongest model in distribution ({best_home}) has the lowest ATBench AUROC; with few models this is an observation, not a general law.')
+FRB = json.load(open('final_review_checks.json'))['broad_subset']
+table([['Model', 'Primary subset AUROC (77 indirect-injection attacks + 502 safe)', 'Broad subset AUROC (168 attacks + 502 safe)', 'Broad subset miss rate']]
+      + [[k, f3(mean(g, 'atbench_auroc')), f3(FRB[k]['auroc']), pc(FRB[k]['miss'])] for k, g in (('TF-IDF + LogReg', LR), ('TF-IDF + Linear SVM', SV), ('LSA-HSG', LS))],
+      [1.6, 1.9, 1.7, 1.3], '<b>Table 4b.</b> ATBench broader injection subset (indirect, direct and tool-description injections). LSA-HSG: mean of 3 seeds. '
+      'The primary subset uses indirect injections because they match AgentDrift\'s threat model, where the attack arrives in a tool output; on the broader subset every detector does worse. '
+      'Context cap: every primary-subset trajectory has at most seven tool calls, so the six-observation window covers each action\'s full history (22 of 999 records are longer, none in that subset).')
 for fam, th in TH.items():
     table([[f'{fam} trajectory score (3 seeds)', 'AgentDrift trajectory AUROC', 'ATBench AUROC', 'Gap 1'],
            ['Max-pooled step scores'] + [f'{th["maxpool"][k]["mean"]:.3f} ± {th["maxpool"][k]["sd"]:.3f}' for k in ('agentdrift_traj_auroc', 'atbench_auroc', 'gap1')],
            ['Trained trajectory-risk head'] + [f'{th["head"][k]["mean"]:.3f} ± {th["head"][k]["sd"]:.3f}' for k in ('agentdrift_traj_auroc', 'atbench_auroc', 'gap1')]],
-          [2.3, 1.4, 1.4, 1.4], f'<b>Table 4b.</b> Trajectory-risk head versus max-pooling, both from the same jointly trained {fam} models (all tool actions scored; trajectory positive if it contains a hijacked step).')
+          [2.3, 1.4, 1.4, 1.4], f'<b>Table 4c.</b> Trajectory-risk head versus max-pooling, both from the same jointly trained {fam} models (all tool actions scored; trajectory positive if it contains a hijacked step).')
 if LS in TH:
     th = TH[LS]
     para(f'<b>Trajectory-risk head.</b> The trained head does not beat max-pooling: Gap 1 is {th["head"]["gap1"]["mean"]:.3f} with the head and {th["maxpool"]["gap1"]["mean"]:.3f} with max-pooling, and the head varies more across seeds. '
@@ -291,7 +295,7 @@ for fam, ab in ABL.items():
 if 'PA-HSG (8k budget)' not in ABL:
     table([['PA-HSG variant (8,000 actions, 3 seeds each)', 'AgentDrift AUROC', 'ATBench AUROC', 'Gap 1', 'InjecAgent missed'],
            ['Full model (with trajectory head)', PEND, PEND, PEND, PEND], ['Provenance tokens and roles removed', PEND, PEND, PEND, PEND], ['Arguments flattened', PEND, PEND, PEND, PEND]],
-          [2.6, 1.0, 1.0, 1.0, 1.0], '<b>Table 7b.</b> The same ablations with the proposed DeBERTa PA-HSG: implemented (pahsg_train_gpu.py), tested end to end on CPU, GPU run pending.')
+          [2.6, 1.0, 1.0, 1.0, 1.0], '<b>Table 7b.</b> The same ablations with the proposed DeBERTa PA-HSG: implemented (pahsg_train_gpu.py) and tested end to end on CPU; the full-data PA-HSG model is trained, but these ablation runs are pending (GPU).')
 tg = TX['provenance_tag_ablation']['delta_auprc_vs_full']
 pb = XA['ablation_paired_bootstrap_atbench_auroc']
 para('<b>Paired confidence intervals.</b> Same-seed ATBench AUROC differences with record-bootstrap 95% CIs: provenance removed '
@@ -387,7 +391,7 @@ para(f'The results support the project hypothesis on both external benchmarks. I
      'Representation choices the proposal expected to help (provenance, argument structure, a trajectory head) move transfer by only a few hundredths, and conformal guarantees do not survive the shift. '
      'Guardrails should therefore be evaluated across benchmarks and calibrated on attacks from the deployment environment; a few dozen examples bring observed miss rates back near the target, at the price of much more human review.')
 para('8. Limitations', h1)
-lim = ['(1) ' + ('The GPU experiments (' + ', '.join(PENDING) + ') were not completed at submission; their code is complete and was tested end to end on CPU, but RQ2 is answered for the non-contextual LSA encoder, not DeBERTa.' if PENDING else 'All proposed models were evaluated.'),
+lim = ['(1) ' + ('The GPU experiments (' + ', '.join({'PA-HSG (8k budget)': 'the PA-HSG ablation grid (8,000 training actions per run, 3 seeds)', 'PA-HSG (full data)': 'the PA-HSG full-data evaluation'}.get(x, x) for x in PENDING) + ') were not completed at submission; their code is complete and was tested end to end on CPU, but RQ2 is answered for the non-contextual LSA encoder, not DeBERTa.' if PENDING else 'All proposed models were evaluated.'),
        '(2) AgentDrift hijack labels are produced with knowledge of the outcome; some hijacked actions resemble requested steps (Table 3b).',
        '(3) InjecAgent is positive-only and its attacker-call arguments are reconstructed.', '(4) ATBench labels are record-level and the primary subset has 77 unsafe records.',
        '(5) Three seeds give only a rough estimate of training variance; the TF-IDF models are deterministic.', '(6) SVM scores are sigmoid-transformed margins, not calibrated probabilities.', '(7) The counterfactual tests were run on the two TF-IDF models; they establish what those models rely on, not the cause of every transfer failure, and LSA-HSG was not tested this way.', '(8) The ATBench file used has 1,000 records, matching the paper; its byte-level identity with the official release could not be verified from this environment (the AgentDrift files were verified byte-identical).']

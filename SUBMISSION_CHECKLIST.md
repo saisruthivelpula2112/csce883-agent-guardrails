@@ -1,6 +1,6 @@
 # Submission checklist (43 items)
 
-Also see `REVIEW_RESPONSE.md` (all 35 review items) and `METRICS_AND_PROPOSAL_COMPLIANCE.md`.
+Also see `99_Process_Notes/REVIEW_RESPONSE.md` (review responses) and `METRICS_AND_PROPOSAL_COMPLIANCE.md`.
 
 | # | Item | Location | Status |
 |---|---|---|---|
@@ -9,7 +9,7 @@ Also see `REVIEW_RESPONSE.md` (all 35 review items) and `METRICS_AND_PROPOSAL_CO
 | 3 | PDF Version of Presentation | `02_Presentation/CSCE883_Final_Presentation.pdf` | Complete |
 | 4 | Presentation Speaking Notes | `02_Presentation/CSCE883_Presentation_Speaking_Notes.pdf` (also in PPTX notes) | Complete |
 | 5 | Original Final Project Proposal (PDF) | `03_Proposal/Final_Project_Proposal.pdf` | Complete |
-| 6 | Complete Python Source Code | `04_Code/src/` (index: `04_Code/README.md`) | Complete except `project_train_colab_v2.py`, which is on your Google Drive: copy it into `04_Code/pahsg/` |
+| 6 | Complete Python Source Code | `04_Code/src/` (index: `04_Code/README.md`) | Complete. The Colab variant `project_train_colab_v2.py` was not kept; `04_Code/src/pahsg_train_gpu.py` implements the extended architecture (provenance tokens, trajectory head), which differs from the simpler model trained on Colab, and the Colab training notebook with its log is in `05_Results/logs/` |
 | 7 | Google Colab Training Notebook (.ipynb) | `04_Code/notebooks/CSCE883_Finish_GPU_Experiments.ipynb`, `CSCE883_Colab_PAHSG_Training.ipynb` | Complete |
 | 8 | TF-IDF Logistic Regression Code | `04_Code/src/compliance_checks.py` (shared inputs), `tfidf_final_eval.py` (3-observation) | Complete |
 | 9 | Linear SVM Code | `04_Code/src/compliance_checks.py`, `linear_svm_eval.py` | Complete |
@@ -36,7 +36,7 @@ Also see `REVIEW_RESPONSE.md` (all 35 review items) and `METRICS_AND_PROPOSAL_CO
 | 30 | Generalization-Gap Figures | `06_Figures/fig7_gap1_atbench.png`, `fig3_gap2_miss_rates.png` | Complete |
 | 31 | Confusion Matrices | `06_Figures/fig2_confusion_matrices.png` | Complete |
 | 32 | Risk-Coverage Curves | `06_Figures/fig4_risk_coverage.png` (all three benchmarks), `fig5_conformal_recalibration.png` | Complete |
-| 33 | Final PA-HSG Model Checkpoint | Google Drive `MyDrive/CSCE883_Colab/pahsg_colab_v2_full_seed42/` | Training complete (46,410 / 46,410 steps, validation AUROC 0.995; log in `05_Results/logs/colab_pahsg_full_training.ipynb`). Weights on Drive, available on request |
+| 33 | Final PA-HSG Model Checkpoint | Google Drive `MyDrive/CSCE883_Colab/pahsg_colab_v2_full_seed42/` | Training complete (46,410 / 46,410 steps; log in `05_Results/logs/colab_pahsg_full_training.ipynb`). Weights on Drive, available on request |
 | 34 | LoRA Adapter and Hierarchical Model Weights | `07_Models/` (LSA-HSG heads, 3 seeds + trajectory head); PA-HSG weights from the GPU notebook | LSA-HSG complete; PA-HSG pending |
 | 35 | Saved Baseline Models | `07_Models/baselines/` | Complete |
 | 36 | Model Configuration Files | `07_Models/baselines/config.json`, `07_Models/pahsg_config.json`, `REPRODUCIBILITY.md` (all configurations and seeds) | Complete |
@@ -69,7 +69,7 @@ Also see `REVIEW_RESPONSE.md` (all 35 review items) and `METRICS_AND_PROPOSAL_CO
 | Supplementary, slides, speaking notes | Final; numbers checked against the report |
 | Logs and environment | `05_Results/logs/` |
 | Checkpoints included | TF-IDF LogReg and SVM (`07_Models/baselines/`), LSA-HSG seeds 42/1/2 and trajectory head, PA-HSG integration-test checkpoint |
-| `project_train_colab_v2.py` | **Missing**: on the student's Google Drive. The included `04_Code/src/pahsg_train_gpu.py` trains the same model |
+| `project_train_colab_v2.py` | **Missing**: on the student's Google Drive. The included `04_Code/src/pahsg_train_gpu.py` implements the extended architecture (provenance tokens, trajectory head), which differs from the simpler model trained on Colab |
 | Final PA-HSG model (training complete) | On the student's Google Drive, available on request. Evaluation: `04_Code/notebooks/CSCE883_Evaluate_PAHSG.ipynb` |
 | PA-HSG test/cross-benchmark evaluation, DriftNet (MPNet), Prompt Guard 2 | **Pending (GPU)**: code included; reported as pending everywhere |
-| GitHub | Repository created (public). Files still to be pushed (`PUSH_TO_GITHUB.md`) |
+| GitHub | **Published**: https://github.com/saisruthivelpula2112/csce883-agent-guardrails (public; same report, slides, code, results and logs as this ZIP; raw ATBench file and `05_Results/earlier_development/` excluded because of fake key strings; both are in this ZIP) |

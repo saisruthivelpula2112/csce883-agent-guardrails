@@ -1,7 +1,7 @@
 # Proposal compliance: every definition and where it is implemented
 
 Each row quotes the proposal's requirement (paraphrased), states how it is computed, and names the code and the output file.
-All numbers in the report and slides are read from these output files by `build_paper.py + build_supplementary.py` and `02_Presentation/build_deck_v2.js`.
+All numbers in the report and slides are read from these output files by `build_paper.py + build_supplementary.py` and `02_Presentation/build_deck_v5.js`.
 
 ## Inputs and protocols
 
@@ -44,6 +44,6 @@ All numbers in the report and slides are read from these output files by `build_
 | TF-IDF logistic regression | Complete | `compliance_checks.py` (6-observation inputs), `tfidf_final_eval.py` (3-observation sensitivity) |
 | DriftNet reproduction: frozen MPNet + 3-layer transformer, same inputs | Code complete; GPU run in `CSCE883_Finish_GPU_Experiments.ipynb` | `colab_baselines.py driftnet --encoder mpnet` |
 | Prompt Guard 2 zero-shot | Code complete; GPU run in the notebook (licence acceptance needed) | `colab_baselines.py promptguard` |
-| PA-HSG: DeBERTa-v3-base + LoRA, typed provenance tokens, key-value arguments, causal transformer, action head + trajectory-risk head | Code complete and tested end to end on CPU; full-data run at 32,600 / 46,410 steps; 3-seed grid in the notebook | `pahsg_train_gpu.py`, `pahsg_cross_benchmark_eval.py`, `project_train_colab_v2.py` (Google Drive) |
+| PA-HSG: DeBERTa-v3-base + LoRA, typed provenance tokens, key-value arguments, causal transformer, action head + trajectory-risk head | Full-data training complete (46,410 / 46,410 steps); locked test, cross-benchmark evaluation and 3-seed ablations pending (GPU) | `pahsg_train_gpu.py`, `pahsg_cross_benchmark_eval.py`, Colab training notebook in `05_Results/logs/` |
 | RQ2 ablations: provenance tokens removed; argument structure flattened | Complete for LSA-HSG (3 seeds); PA-HSG versions in the notebook | `colab_baselines.py --no-roles / --flatten-args`, `pahsg_train_gpu.py --no-provenance / --flatten-args` |
 | Additional (not in the proposal): Linear SVM, LSA-HSG | Complete | `colab_baselines.py --encoder lsa`, `compliance_checks.py` |
